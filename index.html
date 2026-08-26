@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f1020">
+  <meta name="description" content="Trang web cá nhân của Trọng sinh viên yêu công nghệ, cờ vua và âm nhạc.">
+  <title>Trọng Personal Space</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="container nav-wrap">
+      <a href="#home" class="brand" aria-label="Trang chủ">
+        <span class="brand-dot"></span>
+        <span>TRỌNG</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Điều hướng chính">
+        <a href="#about">Về mình</a>
+        <a href="#hobbies">Sở thích</a>
+        <a href="#blog">Blog</a>
+        <a href="#gallery">Hình ảnh</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="shareBtn" title="Chia sẻ trang" aria-label="Chia sẻ trang">↗</button>
+        <button class="icon-btn" id="themeBtn" title="Đổi giao diện" aria-label="Đổi giao diện">☾</button>
+        <button class="menu-btn" id="menuBtn" aria-label="Mở menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#about">Về mình</a>
+      <a href="#hobbies">Sở thích</a>
+      <a href="#blog">Blog</a>
+      <a href="#gallery">Hình ảnh</a>
+      <a href="#contact">Liên hệ</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-layout">
+        <div class="hero-copy reveal">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span>Đang học, đang xây dựng, đang tiến bộ</span>
+          </div>
+
+          <p class="kicker">Hello, I am</p>
+          <h1>
+            Trọng<span class="accent">.</span>
+          </h1>
+
+          <p class="hero-lead">
+            Sinh viên yêu <strong>công nghệ</strong>, thích <strong>cờ vua</strong>,
+            nghe <strong>âm nhạc</strong> và luôn tò mò về cách mọi thứ hoạt động.
+          </p>
+
+          <p class="hero-note">
+            Đây là nơi mình lưu lại những thứ đang học, những điều mình thích và
+            những câu chuyện nhỏ trong hành trình trưởng thành.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#about" class="btn btn-primary">Khám phá về mình <span>↓</span></a>
+            <a href="#contact" class="btn btn-ghost">Kết nối với mình</a>
+          </div>
+
+          <div class="quick-tags">
+            <span>♟ Chess</span>
+            <span>⌨ Coding</span>
+            <span>♫ Music</span>
+            <span>✦ Learning</span>
+          </div>
+        </div>
+
+        <div class="profile-stage reveal">
+          <div class="orb orb-one"></div>
+          <div class="orb orb-two"></div>
+
+          <article class="profile-card">
+            <div class="profile-top">
+              <span class="profile-label">Personal Profile</span>
+              <span class="profile-code">#TRONG</span>
+            </div>
+
+            <div class="avatar-shell">
+              <img src="images/avatar.svg" alt="Ảnh minh họa đại diện của Trọng">
+            </div>
+
+            <div class="profile-info">
+              <h2>Trọng</h2>
+              <p>Student Technology Explorer</p>
+            </div>
+
+            <div class="profile-line"></div>
+
+            <div class="profile-stats">
+              <div>
+                <span class="stat-label">Focus</span>
+                <strong>IT</strong>
+              </div>
+              <div>
+                <span class="stat-label">Favorite</span>
+                <strong>Chess</strong>
+              </div>
+              <div>
+                <span class="stat-label">Mood</span>
+                <strong>Music</strong>
+              </div>
+            </div>
+          </article>
+
+          <div class="floating-card floating-one">
+            <span>Current mindset</span>
+            <strong>One move at a time.</strong>
+          </div>
+
+          <div class="floating-card floating-two">
+            <span>Favorite icon</span>
+            <strong>♟</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-hint">
+        <span>SCROLL</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-index">01</span>
+            <span class="eyebrow">VỀ MÌNH</span>
+          </div>
+          <h2>Mình thích những thứ khiến mình phải <strong>suy nghĩ</strong> và <strong>tạo ra điều gì đó.</strong></h2>
+        </div>
+
+        <div class="about-bento">
+          <article class="bento-card bento-intro reveal">
+            <div class="card-topline">
+              <span>Introduction</span>
+              <span>↘</span>
+            </div>
+            <h3>Xin chào, mình là Trọng.</h3>
+            <p>
+              Hiện tại mình là sinh viên và đang từng bước xây nền tảng về công nghệ.
+              Mình thích cảm giác biến một ý tưởng thành thứ có thể nhìn thấy, sử dụng và cải thiện.
+            </p>
+            <p>
+              Khi không ngồi trước máy tính, mình thường chơi cờ vua, nghe nhạc hoặc tìm hiểu
+              một chủ đề mới chỉ vì... thấy nó thú vị.
+            </p>
+          </article>
+
+          <article class="bento-card bento-quote reveal">
+            <span class="quote-mark">“</span>
+            <blockquote>Không cần giỏi ngay từ đầu. Chỉ cần ngày mai hiểu nhiều hơn hôm nay.</blockquote>
+          </article>
+
+          <article class="bento-card bento-goal reveal">
+            <span class="mini-label">Current Goal</span>
+            <div class="goal-circle">
+              <span>↑</span>
+            </div>
+            <h3>Học chắc nền tảng</h3>
+            <p>Không chạy theo quá nhiều thứ cùng lúc. Hiểu sâu, làm được và nhớ lâu.</p>
+          </article>
+
+          <article class="bento-card bento-now reveal">
+            <span class="mini-label">Right Now</span>
+            <div class="now-list">
+              <div><span>01</span><p>Học lập trình & web</p></div>
+              <div><span>02</span><p>Cải thiện tiếng Anh</p></div>
+              <div><span>03</span><p>Chơi cờ tốt hơn</p></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="hobbies">
+      <div class="container">
+        <div class="section-head light reveal">
+          <div>
+            <span class="section-index">02</span>
+            <span class="eyebrow">Sở thích</span>
+          </div>
+          <h2>Ba thứ mình có thể dành hàng giờ mà vẫn thấy <strong>chưa đủ.</strong></h2>
+        </div>
+
+        <div class="hobby-stack">
+          <article class="hobby-row reveal">
+            <div class="hobby-no">01</div>
+            <div class="hobby-thumb">
+              <img src="images/chess.svg" alt="Minh họa cờ vua">
+            </div>
+            <div class="hobby-text">
+              <span class="mini-label">Strategy</span>
+              <h3>Cờ vua</h3>
+              <p>
+                Mình thích việc mỗi nước đi đều có lý do. Một thế cờ tốt buộc mình quan sát,
+                dự đoán và kiên nhẫn trước khi quyết định.
+              </p>
+            </div>
+            <div class="hobby-symbol">♟</div>
+          </article>
+
+          <article class="hobby-row reveal">
+            <div class="hobby-no">02</div>
+            <div class="hobby-thumb">
+              <img src="images/coding.svg" alt="Minh họa lập trình">
+            </div>
+            <div class="hobby-text">
+              <span class="mini-label">Build</span>
+              <h3>Công nghệ</h3>
+              <p>
+                Viết code thú vị ở chỗ một ý tưởng mơ hồ có thể dần trở thành một sản phẩm
+                hoạt động thật sự chỉ sau nhiều lần thử và sửa.
+              </p>
+            </div>
+            <div class="hobby-symbol">&lt;/&gt;</div>
+          </article>
+
+          <article class="hobby-row reveal">
+            <div class="hobby-no">03</div>
+            <div class="hobby-thumb">
+              <img src="images/music.svg" alt="Minh họa âm nhạc">
+            </div>
+            <div class="hobby-text">
+              <span class="mini-label">Reset</span>
+              <h3>Âm nhạc</h3>
+              <p>
+                Khi cần tập trung hay đơn giản muốn nghỉ một chút, âm nhạc luôn là thứ giúp
+                mình chuyển trạng thái nhanh nhất.
+              </p>
+            </div>
+            <div class="hobby-symbol">♫</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="blog">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-index">03</span>
+            <span class="eyebrow">BLOG & TÂM SỰ</span>
+          </div>
+          <h2>Một vài suy nghĩ mình muốn <strong>giữ lại.</strong></h2>
+        </div>
+
+        <div class="blog-toolbar reveal">
+          <div class="filter-group">
+            <button class="filter active" data-filter="all">Tất cả</button>
+            <button class="filter" data-filter="study">Học tập</button>
+            <button class="filter" data-filter="life">Cuộc sống</button>
+            <button class="filter" data-filter="hobby">Sở thích</button>
+          </div>
+          <span class="blog-count">03 bài viết</span>
+        </div>
+
+        <div class="blog-list">
+          <article class="post-row reveal" data-category="study" data-post="1">
+            <div class="post-index">01</div>
+            <div class="post-meta">
+              <span>Học tập</span>
+              <time>10.08.2026</time>
+            </div>
+            <h3>Học chậm không có nghĩa là đứng yên.</h3>
+            <button class="post-arrow" aria-label="Đọc bài viết">↗</button>
+          </article>
+
+          <article class="post-row reveal" data-category="hobby" data-post="2">
+            <div class="post-index">02</div>
+            <div class="post-meta">
+              <span>Sở thích</span>
+              <time>16.08.2026</time>
+            </div>
+            <h3>Cờ vua dạy mình kiên nhẫn như thế nào?</h3>
+            <button class="post-arrow" aria-label="Đọc bài viết">↗</button>
+          </article>
+
+          <article class="post-row reveal" data-category="life" data-post="3">
+            <div class="post-index">03</div>
+            <div class="post-meta">
+              <span>Cuộc sống</span>
+              <time>22.08.2026</time>
+            </div>
+            <h3>Một ngày bình thường cũng đáng để nhớ.</h3>
+            <button class="post-arrow" aria-label="Đọc bài viết">↗</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-index">04</span>
+            <span class="eyebrow">HÌNH ẢNH</span>
+          </div>
+          <h2>Những mảnh ghép nhỏ tạo nên <strong>góc của mình.</strong></h2>
+        </div>
+
+        <div class="gallery-masonry">
+          <button class="shot shot-tall reveal" data-image="images/gallery-study.svg">
+            <img src="images/gallery-study.svg" alt="Góc học tập">
+            <span><b>01</b> Góc học tập</span>
+          </button>
+
+          <button class="shot reveal" data-image="images/gallery-chess.svg">
+            <img src="images/gallery-chess.svg" alt="Cờ vua">
+            <span><b>02</b> Một ván cờ</span>
+          </button>
+
+          <button class="shot reveal" data-image="images/gallery-music.svg">
+            <img src="images/gallery-music.svg" alt="Âm nhạc">
+            <span><b>03</b> Playlist</span>
+          </button>
+
+          <button class="shot shot-wide reveal" data-image="images/gallery-sunset.svg">
+            <img src="images/gallery-sunset.svg" alt="Hoàng hôn">
+            <span><b>04</b> Một chút bình yên</span>
+          </button>
+        </div>
+
+        <p class="gallery-note reveal">
+          * Bạn có thể thay toàn bộ ảnh minh họa bằng ảnh cá nhân trước khi nộp.
+        </p>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container contact-card reveal">
+        <div>
+          <span class="section-index">05</span>
+          <span class="eyebrow">Let’s Connect</span>
+        </div>
+
+        <h2>Một cái chạm để biết thêm về mình.</h2>
+        <p>
+          Website này cũng được thiết kế để sau này có thể dùng như một digital profile
+          khi chia sẻ bằng QR hoặc NFC.
+        </p>
+
+        <div class="contact-actions">
+          <a class="btn btn-light" href="mailto:yourmail@example.com">Gửi email ↗</a>
+          <button class="btn btn-outline-light" id="copyBtn">Sao chép link</button>
+        </div>
+
+        <div class="social-line">
+          <span>Vietnam</span>
+          <span>Student</span>
+          <span>Technology</span>
+          <span>Chess</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <p>© <span id="year"></span> Trọng</p>
+      <p>Designed with HTML CSS JavaScript</p>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <div class="post-modal" id="postModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-post></div>
+    <article class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="postTitle">
+      <button class="modal-close" data-close-post aria-label="Đóng">×</button>
+      <span class="eyebrow" id="postCategory"></span>
+      <h2 id="postTitle"></h2>
+      <div id="postBody" class="post-body"></div>
+    </article>
+  </div>
+
+  <div class="image-modal" id="imageModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-image></div>
+    <button class="image-close" data-close-image aria-label="Đóng">×</button>
+    <img id="modalImage" src="" alt="Ảnh phóng to">
+  </div>
+
+  <div class="toast" id="toast">Đã sao chép liên kết</div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
