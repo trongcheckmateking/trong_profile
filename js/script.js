@@ -4,6 +4,39 @@ const find = (selector) => document.querySelector(selector);
 const all = (selector) => [...document.querySelectorAll(selector)];
 const root = document.documentElement;
 
+// The URL, copied links and the PDF use the same language.
+const language = find("#language");
+const translate = (vi, en) => root.lang === "en" ? en : vi;
+const pageUrl = find('link[rel="canonical"]').href;
+const profileUrl = () => pageUrl + translate("", "?lang=en");
+const titleVI = document.title;
+const description = find('meta[name="description"]');
+const descriptionVI = description.content;
+const texts = all("[data-en]").map(node => [node, node.textContent]);
+const labels = all("[data-en-label]").map(node => [node, node.getAttribute("aria-label")]);
+const alternatives = all("[data-en-alt]").map(node => [node, node.alt]);
+
+function setLanguage(lang) {
+  root.lang = lang === "en" ? "en" : "vi";
+  texts.forEach(([node, vi]) => { node.textContent = translate(vi, node.dataset.en); });
+  labels.forEach(([node, vi]) => {
+    const label = translate(vi, node.dataset.enLabel);
+    node.setAttribute("aria-label", label);
+    if (node.hasAttribute("title")) node.title = label;
+  });
+  alternatives.forEach(([node, vi]) => { node.alt = translate(vi, node.dataset.enAlt); });
+  document.title = translate(titleVI, "Trọng • Projects and study notes");
+  description.content = translate(descriptionVI, "Trọng’s portfolio. Explore language learning, browser audio and ordering projects, plus notes on chess, music and learning to code.");
+  language.textContent = translate("EN", "VI");
+  language.lang = translate("en", "vi");
+  language.title = translate("Switch to English", "Chuyển sang tiếng Việt");
+  language.setAttribute("aria-label", language.title);
+  find("#profilePdf").href = "profiles/Trong-" + root.lang.toUpperCase() + ".pdf";
+  find("#toast").textContent = "";
+  find("#manualCopy").hidden = true;
+}
+setLanguage(new URLSearchParams(location.search).get("lang"));
+
 find("#year").textContent = new Date().getFullYear();
 
 let toastTimeout;
@@ -18,7 +51,8 @@ function notify(message) {
 const themeBtn = find("#themeBtn");
 function syncTheme() {
   const dark = root.dataset.theme === "dark";
-  themeBtn.title = dark ? "Bật giao diện sáng" : "Bật giao diện tối";
+  themeBtn.title = dark ? translate("Bật giao diện sáng", "Switch to light mode")
+    : translate("Bật giao diện tối", "Switch to dark mode");
   themeBtn.setAttribute("aria-label", themeBtn.title);
   find('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue("--bg").trim();
 }
@@ -41,10 +75,11 @@ const sections = navLinks.map(link => find(link.hash));
 function setOpen(open) {
   menu.classList.toggle("open", open);
   menuBtn.setAttribute("aria-expanded", String(open));
-  menuBtn.setAttribute("aria-label", open ? "Đóng menu" : "Mở menu");
+  menuBtn.setAttribute("aria-label", open ? translate("Đóng menu", "Close menu") : translate("Mở menu", "Open menu"));
   if (open) menu.querySelector("a").focus({ preventScroll: true });
 }
 
+setOpen(false);
 menuBtn.addEventListener("click", () => setOpen(!menu.classList.contains("open")));
 document.addEventListener("click", event => {
   if (menu.classList.contains("open") && !menuBtn.contains(event.target)) setOpen(false);
@@ -92,8 +127,10 @@ const player = find("#player");
 const track = find("#lofi");
 function syncPlayer() {
   player.setAttribute("aria-pressed", String(!track.paused));
-  player.setAttribute("aria-label", (track.paused ? "Phát" : "Tạm dừng") + " nhạc Đêm Sài Gòn");
+  const action = track.paused ? translate("Phát nhạc", "Play") : translate("Tạm dừng nhạc", "Pause");
+  player.setAttribute("aria-label", action + " Đêm Sài Gòn");
 }
+syncPlayer();
 track.addEventListener("play", syncPlayer);
 track.addEventListener("pause", syncPlayer);
 player.addEventListener("click", async () => {
@@ -105,22 +142,21 @@ player.addEventListener("click", async () => {
     await track.play();
   } catch (error) {
     syncPlayer();
-    if (error.name !== "AbortError") notify("Chưa phát được nhạc. Bạn thử lại nhé.");
+    if (error.name !== "AbortError") notify(translate("Chưa phát được nhạc. Bạn thử lại nhé.", "Couldn’t play the track. Please try again."));
   }
 });
 
 // Share the published address rather than a local path or a section fragment.
-const profileUrl = find('link[rel="canonical"]').href;
 const manualCopy = find("#manualCopy");
 async function copyProfile() {
   try {
-    await navigator.clipboard.writeText(profileUrl);
+    await navigator.clipboard.writeText(profileUrl());
     manualCopy.hidden = true;
-    notify("Đã sao chép liên kết hồ sơ");
+    notify(translate("Đã sao chép liên kết hồ sơ", "Profile link copied"));
   } catch {
     const input = manualCopy.querySelector("input");
     manualCopy.hidden = false;
-    input.value = profileUrl;
+    input.value = profileUrl();
     input.focus();
     input.select();
   }
@@ -131,7 +167,7 @@ if (navigator.share) {
   shareBtn.hidden = false;
   shareBtn.addEventListener("click", async () => {
     try {
-      await navigator.share({ title: document.title, url: profileUrl });
+      await navigator.share({ title: document.title, url: profileUrl() });
     } catch (error) {
       if (error.name !== "AbortError") await copyProfile();
     }
@@ -142,6 +178,10 @@ if (navigator.share) {
 const filters = all("[data-filter]");
 const posts = all(".post");
 const count = find("#count");
+function announceCount() {
+  const total = posts.filter(post => !post.hidden).length;
+  count.textContent = total + translate(" bài viết", total === 1 ? " post" : " posts");
+}
 filters.forEach(button => {
   button.addEventListener("click", () => {
     filters.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
@@ -149,11 +189,12 @@ filters.forEach(button => {
     posts.forEach(post => {
       post.hidden = category !== "all" && post.dataset.category !== category;
     });
-    count.textContent = posts.filter(post => !post.hidden).length + " bài viết";
+    announceCount();
     queueMark();
   });
 });
 
+const caseViewer = find("#caseViewer");
 const reader = find("#reader");
 const viewer = find("#viewer");
 const shots = all(".shot");
@@ -169,12 +210,27 @@ function showPhoto(index) {
 
 // Leave details and direct image links intact on older browsers.
 if (typeof reader.showModal === "function") {
-  for (const dialog of [reader, viewer]) {
+  for (const dialog of [reader, viewer, caseViewer]) {
     dialog.querySelector(".close").addEventListener("click", () => dialog.close());
     dialog.addEventListener("click", event => {
       if (event.target === dialog) dialog.close();
     });
   }
+  all(".case").forEach(details => {
+    details.querySelector("summary").addEventListener("click", event => {
+      event.preventDefault();
+      const card = details.closest("article");
+      const illustration = card.querySelector(".cover img");
+      const body = details.querySelector(".case-body").cloneNode(true);
+      body.querySelector("h3").id = "caseTitle";
+      caseViewer.querySelector(".case-art img").src = illustration.src;
+      caseViewer.querySelector(".case-art span").textContent = card.querySelector("h3").textContent.trim();
+      caseViewer.querySelector(".case-content").replaceChildren(body);
+      caseViewer.showModal();
+      caseViewer.scrollTop = 0;
+    });
+  });
+  all(".case summary, .post summary").forEach(summary => summary.setAttribute("aria-haspopup", "dialog"));
   posts.forEach(post => {
     post.querySelector("summary").addEventListener("click", event => {
       event.preventDefault();
@@ -262,17 +318,23 @@ function setupPuzzle() {
       cell.disabled = over || dx * dy !== 2;
       cell.classList.toggle("goal", i === to && !won);
       cell.classList.toggle("solved", i === to && won);
-      const label = i === position ? "Quân mã tại " : i === to ? "Ngôi sao tại " : "Ô ";
+      const label = i === position ? translate("Quân mã tại ", "Knight on ")
+        : i === to ? translate("Ngôi sao tại ", "Star on ") : translate("Ô ", "Square ");
       cell.setAttribute("aria-label", label + squareName(i));
     });
-    hint.textContent = "Đưa mã từ " + squareName(position) + " tới ngôi sao ở " + squareName(to)
-      + ". Chọn một ô có chấm để đi.";
-    moves.textContent = "Đã đi " + taken + "/" + limit + " nước";
+    const from = squareName(position);
+    const goal = squareName(to);
+    hint.textContent = translate(
+      `Đưa mã từ ${from} tới ngôi sao ở ${goal}. Chọn ô có chấm hoặc ngôi sao được viền vàng.`,
+      `Move from ${from} to the star on ${goal}. Choose a dotted square or a star outlined in gold.`
+    );
+    moves.textContent = translate(`Đã đi ${taken}/${limit} nước`, `${taken}/${limit} moves`);
     if (over) {
       hint.textContent = won
-        ? "Bạn đã lấy được ngôi sao ở " + squareName(to) + ". Thử thế cờ tiếp theo nhé!"
-        : "Mã chưa tới " + squareName(to) + ". Bấm nút chơi lại để thử đường đi khác.";
-      moves.textContent = won ? "Đã giải sau " + taken + " nước!" : "Hết lượt đi";
+        ? translate(`Bạn đã lấy được ngôi sao ở ${goal}. Thử thế cờ tiếp theo nhé!`, `You reached ${goal}! Try the next puzzle.`)
+        : translate(`Mã chưa tới ${goal}. Bấm nút chơi lại để thử đường đi khác.`, `You didn’t reach ${goal}. Restart to try another route.`);
+      moves.textContent = won ? translate(`Đã giải sau ${taken} nước!`, `Solved in ${taken} moves!`)
+        : translate("Hết lượt đi", "Out of moves");
     }
   }
 
@@ -287,5 +349,31 @@ function setupPuzzle() {
     restart();
   });
   restart();
+  return render;
 }
-setupPuzzle();
+const refreshPuzzle = setupPuzzle();
+
+function refreshLanguage(lang) {
+  setLanguage(lang);
+  syncTheme();
+  syncPlayer();
+  setOpen(false);
+  refreshPuzzle();
+  document.dispatchEvent(new Event("profilelanguage"));
+  if (count.textContent) announceCount();
+  queueMark();
+}
+language.addEventListener("click", () => {
+  const next = language.lang;
+  const url = new URL(location.href);
+  if (next === "en") url.searchParams.set("lang", next);
+  else url.searchParams.delete("lang");
+  try {
+    history.replaceState(history.state, "", url);
+  } catch { /* Some file:// contexts cannot change their query string. */ }
+  refreshLanguage(next);
+});
+window.addEventListener("popstate", () => {
+  const lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "vi";
+  if (root.lang !== lang) refreshLanguage(lang);
+});

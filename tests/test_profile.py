@@ -49,14 +49,18 @@ class ProfileTests(unittest.TestCase):
     def test_layout_and_links(self):
         p = self.open_page()
         p.evaluate("document.fonts.ready")
-        for width in (320, 360, 390, 430, 600, 650, 720, 768, 900, 920, 1024, 1280, 1440, 1920):
-            with self.subTest(width=width):
-                p.set_viewport_size({"width": width, "height": 844})
-                self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), width)
-                self.assertEqual(p.locator("#menuBtn").is_visible(), width <= 900)
-        self.assertTrue(p.evaluate("""[...document.links].every(link =>
-          link.hash ? document.getElementById(link.hash.slice(1)) :
-          link.origin === location.origin || link.href.startsWith('https://github.com/trongcheckmateking'))"""))
+        for language in ("vi", "en"):
+            if language == "en":
+                p.click("#language")
+            for width in (320, 360, 390, 430, 600, 650, 720, 768, 900, 901, 920, 1024, 1280, 1440, 1920):
+                with self.subTest(language=language, width=width):
+                    p.set_viewport_size({"width": width, "height": 844})
+                    self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), width)
+                    self.assertEqual(p.locator("#menuBtn").is_visible(), width <= 900)
+            self.assertTrue(p.evaluate("""url => [...document.links].every(link =>
+              link.getAttribute('href').startsWith('#') ? document.getElementById(link.hash.slice(1)) :
+              link.origin === location.origin || link.href.startsWith(url) ||
+              (link.origin === 'https://github.com' && link.pathname.split('/')[1] === 'trongcheckmateking'))""", URL))
         self.assertEqual(p.locator(".project").count(), 3)
         self.assertTrue(p.evaluate("new Set([...document.querySelectorAll('[id]')].map(el=>el.id)).size === document.querySelectorAll('[id]').length"))
         p.locator("#gallery").scroll_into_view_if_needed()
@@ -85,7 +89,7 @@ class ProfileTests(unittest.TestCase):
         for category in ("study", "life", "hobby"):
             p.click(f'[data-filter="{category}"]')
             self.assertEqual(p.locator(".post:visible").count(), 1)
-            summary = p.locator("summary:visible")
+            summary = p.locator(".post summary:visible")
             summary.focus()
             p.keyboard.press("Enter")
             self.assertTrue(p.is_visible("#reader"))
@@ -126,6 +130,73 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(p.evaluate("window.shared.url"), URL)
         p.click("#copyBtn")
         self.assertEqual(p.evaluate("window.copied"), URL)
+        p.click("#language")
+        p.click("#shareBtn")
+        p.click("#copyBtn")
+        self.assertEqual(p.evaluate("window.shared.url"), URL + "?lang=en")
+        self.assertEqual(p.evaluate("window.shared.title"), p.title())
+        self.assertEqual(p.evaluate("window.copied"), URL + "?lang=en")
+
+    def test_language_switch_preserves_state(self):
+        p = self.open_page(390)
+        p.goto(self.url + "#about")
+        p.locator("#board button:enabled").first.click()
+        p.click('[data-filter="study"]')
+        p.click("#language")
+        self.assertEqual(p.url, self.url + "?lang=en#about")
+        self.assertEqual(p.get_attribute("html", "lang"), "en")
+        self.assertIn("1/3 moves", p.inner_text("#moves"))
+        self.assertIn("1 post", p.inner_text("#count"))
+        self.assertEqual(p.locator(".post:visible").count(), 1)
+        self.assertEqual(p.get_attribute("#menuBtn", "aria-label"), "Open menu")
+        self.assertIn("Pixel art", p.get_attribute(".scene img", "alt"))
+        p.click(".post:visible summary")
+        self.assertTrue(p.locator("#reader .article-body p").evaluate_all(
+            "ps => ps.length === 3 && ps.every(p => p.textContent === p.dataset.en)"))
+        p.keyboard.press("Escape")
+        p.reload()
+        self.assertIn("Hi there!", p.inner_text("#name"))
+        p.click("#language")
+        self.assertEqual(p.url, self.url + "#about")
+        self.assertIn("Xin chào!", p.inner_text("#name"))
+
+    def test_project_notes(self):
+        p = self.open_page(320, 630)
+        for language in ("vi", "en"):
+            if language == "en":
+                p.click("#language")
+            for i, repo in enumerate(("MewLanguages", "Aura-music", "Website_Food")):
+                summary = p.locator(".case summary").nth(i)
+                summary.press("Enter")
+                self.assertTrue(p.is_visible("#caseViewer"))
+                self.assertEqual(p.inner_text("#caseTitle"), p.locator(".case h3").nth(i).text_content())
+                self.assertTrue(p.locator("#caseViewer").evaluate("d => d.scrollWidth <= d.clientWidth"))
+                links = p.locator("#caseViewer .source-links a")
+                self.assertEqual(links.count(), 2)
+                for link in links.all():
+                    self.assertRegex(link.get_attribute("href"),
+                                     rf"^https://github\.com/trongcheckmateking/{repo}/blob/[a-f0-9]{{40}}/.+#L\d+-L\d+$")
+                p.keyboard.press("Escape")
+                self.assertTrue(summary.evaluate("s => s === document.activeElement"))
+
+    def test_print_and_pdf(self):
+        p = self.open_page()
+        for lang in ("vi", "en"):
+            if lang == "en":
+                p.click("#language")
+            self.assertFalse(p.is_visible("#sheet"))
+            with p.expect_download() as download:
+                p.click("#profilePdf")
+            self.assertEqual(download.value.suggested_filename, f"Trong-{lang.upper()}.pdf")
+            self.assertTrue(download.value.path().read_bytes().startswith(b"%PDF-"))
+            p.emulate_media(media="print")
+            self.assertTrue(p.is_visible("#sheet"))
+            self.assertFalse(p.is_visible("#main"))
+            self.assertEqual(p.locator("#printProjects article").count(), 3)
+            self.assertEqual(p.locator("#sheet .source-links a").count(), 6)
+            self.assertEqual(p.get_attribute(".qr img", "src"), f"images/qr-{lang}.svg")
+            self.assertEqual(p.get_attribute(".qr", "href"), URL + ("?lang=en" if lang == "en" else ""))
+            p.emulate_media(media="screen")
 
     def test_restricted_browser(self):
         p = self.open_page(init="""Object.defineProperty(window,'localStorage',{get(){throw Error('blocked')}});
@@ -141,7 +212,10 @@ class ProfileTests(unittest.TestCase):
         p = self.open_page(390, js=False)
         self.assertTrue(p.is_visible("#nav"))
         self.assertFalse(p.is_visible(".puzzle"))
-        p.locator("summary").first.click()
+        p.locator(".case summary").first.click()
+        self.assertTrue(p.is_visible(".case[open] .source-links"))
+        self.assertEqual(p.locator("a[download]:visible").count(), 2)
+        p.locator(".post summary").first.click()
         self.assertTrue(p.is_visible("details[open] .article-body"))
 
     def test_knight_puzzles(self):

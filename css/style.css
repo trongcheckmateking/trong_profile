@@ -142,7 +142,10 @@ nav [aria-current]::after {
   border-radius: 1px;
   background: currentColor;
 }
-.utilities { gap: 16px }
+.utilities { gap: 12px }
+.language { min-width: 40px; height: 44px; font-size: .88rem; font-weight: 700; color: var(--copy); border-radius: 10px }
+.language:hover { background: var(--raised); color: var(--accent) }
+.language + #themeBtn { margin-left: -.5rem }
 #themeBtn .icon { width: 22px; height: 22px }
 .contact-btn { min-height: 42px; padding: .5rem 1.05rem; font-size: .94rem; border-radius: 10px }
 .contact-btn .icon { width: 17px; height: 17px }
@@ -166,7 +169,7 @@ nav [aria-current]::after {
   padding-block: clamp(3.5rem, 5.5vw, 5rem) clamp(3.5rem, 5.3vw, 5rem);
 }
 .status { display: flex; align-items: center; gap: .7rem; color: var(--copy); font-size: .9rem; font-weight: 700; line-height: 1.5; margin-bottom: 1.5rem }
-.status span {
+.status span:first-child {
   height: 9px;
   width: 9px;
   margin-inline: 4px 1px;
@@ -201,7 +204,12 @@ h1 { font-size: clamp(3.15rem, 5.48vw, 4.7rem); line-height: 1.14; letter-spacin
 .spark:nth-child(3) { right: -3.8%; top: 57%; animation-delay: -1.8s }
 .spark:nth-child(4) { bottom: 13%; left: 0; background: #ffcb80; height: 13px; width: 11px; animation-delay: -3.1s }
 @keyframes twinkle { 0%,15% { opacity: .35; transform: scale(.8) } 85%,100% { opacity: 1; transform: scale(1.05) } }
-.player { display: flex; align-items: center; gap: .65rem; min-height: 44px; margin-top: 1.25rem; font-weight: 700; font-size: .85rem; color: var(--copy); border-radius: 6px }
+.extras { display: flex; align-items: center; flex-wrap: wrap; margin-top: 1.2rem; gap: .25rem 1rem }
+#profilePdf { display: inline-flex; align-items: center; gap: .45rem; font-size: .85rem; color: var(--copy); font-weight: 700; min-height: 44px }
+#profilePdf .icon { width: 17px; height: 17px }
+#profilePdf:hover { color: var(--accent) }
+.js .player::after { content: ""; display: block; width: 1px; height: 1rem; background: var(--border); margin-left: .35rem }
+.player { display: flex; align-items: center; gap: .65rem; min-height: 44px; font-weight: 700; font-size: .85rem; color: var(--copy); border-radius: 6px }
 .play-button { display: grid; place-items: center; width: 30px; height: 30px; color: var(--accent); border: 1px solid var(--border); border-radius: 50% }
 .play-button .icon { width: 16px; height: 16px }
 .track span { color: var(--muted); font-weight: 400 }
@@ -226,8 +234,18 @@ h2 { font-size: clamp(1.7rem, 2.54vw, 2.15rem) }
 h3 { font-size: 1.35rem }
 .pixel { width: 1em; height: 1em; shape-rendering: crispEdges }
 .projects, .gallery { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--gap) }
-.project { display: flex; flex-direction: column; height: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden }
-.project:hover { border-color: var(--border); transform: translateY(-4px) }
+.projects > article {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform .18s, border-color .18s;
+}
+.projects > article:hover { border-color: var(--border); transform: translateY(-3px) }
+.project { display: flex; flex-direction: column; flex: 1 }
+.project:focus-visible, .case summary:focus-visible { outline-offset: -4px }
 .cover { overflow: hidden }
 .cover img, .shot img { width: 100%; transition: transform .4s ease }
 .project:hover img, .shot:hover img { transform: scale(1.04) }
@@ -238,6 +256,42 @@ h3 { font-size: 1.35rem }
 .summary p { font-size: .95rem; color: var(--copy); margin-bottom: 1.35rem }
 .tools { margin-top: auto; display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0 }
 .tools li { color: var(--pill); font-weight: 700; font-size: .76rem; padding: .25rem .6rem; border-radius: 7px; background: var(--raised) }
+
+/* Each project has a direct repository link and a separate technical note. */
+.case summary {
+  padding: .82rem clamp(1rem,1.72vw,1.5rem);
+  font-size: .9rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  color: var(--accent);
+  cursor: pointer;
+  list-style: none;
+}
+.case summary .icon { width: 18px; height: 18px }
+.case summary:hover { background: var(--raised) }
+.case[open] summary .icon { transform: rotate(180deg) }
+.case-body { padding: clamp(1.25rem, 3vw, 2rem); font-size: 1rem; line-height: 1.7 }
+.case-body h3 { font-size: clamp(1.35rem, 2.3vw, 1.75rem); margin-bottom: .6rem; text-wrap: balance }
+.case-body h4 { font-size: 1.02rem; margin: 1.25rem 0 .25rem }
+.case-body p { color: var(--copy); text-wrap: pretty }
+.source-links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 1.3rem; border-top: 1px solid var(--line); padding-top: .8rem }
+.case-art { position: relative; background: #17162e; color: #fff }
+.case-art img { width: 100%; height: clamp(110px,22vh,220px); object-fit: cover; object-position: center 40% }
+.case-art span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 clamp(1.25rem, 3vw, 2rem) .75rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  background: linear-gradient(transparent 45%, #090b1deb);
+}
+#caseViewer .close { z-index: 1 }
+#sheet { display: none }
 
 /* About and knight puzzle */
 .about { display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(3rem,8vw,8rem); align-items: center }
@@ -380,6 +434,9 @@ figcaption button { flex: none }
   .puzzle { padding: 1rem 1.25rem }
   .gallery { gap: .8rem }
 }
+@media (min-width: 721px) and (max-width: 830px), (max-width: 400px) {
+  .extras .bars { display: none }
+}
 @media (max-width: 900px) {
   :root { --header: 68px }
   .js #menuBtn { display: inline-flex; margin-right: -10px }
@@ -420,9 +477,11 @@ figcaption button { flex: none }
   .status { margin-bottom: 1rem; font-size: .825rem }
   .lede { font-size: 1rem; margin-block: 1.1rem 1.4rem; line-height: 1.65 }
   .actions .btn { font-size: .93rem; min-height: 48px; padding: .65rem 1.15rem }
-  .player { margin-top: .9rem }
+  .extras { margin-top: .9rem; column-gap: .75rem }
+  .bars i:nth-child(n+8) { display: none }
   .projects { grid-template-columns: 1fr }
   .project { flex-direction: row }
+  .case summary { padding-inline: 1.25rem }
   .cover { flex: 0 0 41% }
   .cover img { height: 100%; object-fit: cover }
   .summary { padding: 1.25rem }
@@ -444,7 +503,8 @@ figcaption button { flex: none }
   .brand img { width: 33px }
   .contact-btn { min-height: 39px; padding: .55rem .78rem; font-size: .88rem; gap: .4rem }
   .contact-btn .icon { width: 15px; height: 15px }
-  .utilities { gap: .35rem }
+  .utilities { gap: .2rem }
+  .language + #themeBtn { margin-left: 0 }
   #themeBtn .icon { width: 20px; height: 20px }
   .hero::before { background: radial-gradient(ellipse 65% 35% at 50% 70%,var(--glow),transparent) }
   .lede { max-width: 31em; text-wrap: pretty }
@@ -489,6 +549,11 @@ figcaption button { flex: none }
 @media (max-width: 374px) {
   :root { --gutter: 1rem }
   .utilities { gap: 0 }
+  .language, #themeBtn { min-width: 36px; width: 36px }
+  .contact-btn { padding-inline: .6rem }
+  .contact-btn .icon { display: none }
+  .extras { column-gap: .65rem }
+  .player { gap: .45rem }
   .intro { padding-top: 2rem }
   .actions { gap: .65rem }
   .actions .btn { padding-inline: .95rem }
@@ -497,6 +562,13 @@ figcaption button { flex: none }
   .puzzle-top h3 { font-size: 1.12rem }
   .puzzle-bottom, .puzzle-bottom .text-link { font-size: .8rem }
   .shot span { font-size: .8rem; left: .6rem }
+}
+@media (max-width: 340px) {
+  .track span { display: none }
+  .brand img { width: 28px }
+  .case-body { font-size: .94rem }
+  .source-links { gap: .2rem .85rem }
+  .source-links .text-link { font-size: .825rem }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto }
