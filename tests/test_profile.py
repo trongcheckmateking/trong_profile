@@ -1,4 +1,4 @@
-"""Browser checks for the static portfolio. See README.md for setup."""
+"""Browser checks for the personal page. See README.md for setup."""
 import os
 import unittest
 from collections import deque
@@ -52,11 +52,23 @@ class ProfileTests(unittest.TestCase):
         for language in ("vi", "en"):
             if language == "en":
                 p.click("#language")
-            for width in (320, 360, 390, 430, 600, 650, 720, 768, 900, 901, 920, 1024, 1280, 1440, 1920):
+            for width in (320, 360, 390, 430, 480, 481, 600, 650, 700, 701, 720, 768, 900, 980, 981, 1024, 1149, 1150, 1280, 1440, 1920):
                 with self.subTest(language=language, width=width):
                     p.set_viewport_size({"width": width, "height": 844})
                     self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), width)
-                    self.assertEqual(p.locator("#menuBtn").is_visible(), width <= 900)
+                    self.assertEqual(p.locator("#menuBtn").is_visible(), width <= 980)
+                    overlap = p.evaluate("""() => {
+                      const note = document.querySelector('.floating-one').getBoundingClientRect();
+                      return [...document.querySelectorAll('.profile-info p, .profile-stats span, .profile-stats strong')]
+                        .some(el => {
+                          const range = new Range();
+                          range.selectNodeContents(el);
+                          const box = range.getBoundingClientRect();
+                          return box.left < note.right && box.right > note.left &&
+                            box.top < note.bottom && box.bottom > note.top;
+                        });
+                    }""")
+                    self.assertFalse(overlap, "Note obscures the profile text")
             self.assertTrue(p.evaluate("""url => [...document.links].every(link =>
               link.getAttribute('href').startsWith('#') ? document.getElementById(link.hash.slice(1)) :
               link.origin === location.origin || link.href.startsWith(url) ||
@@ -65,17 +77,47 @@ class ProfileTests(unittest.TestCase):
         self.assertTrue(p.evaluate("new Set([...document.querySelectorAll('[id]')].map(el=>el.id)).size === document.querySelectorAll('[id]').length"))
         p.locator("#gallery").scroll_into_view_if_needed()
         p.evaluate("Promise.all([...document.querySelectorAll('img[src]')].map(i => i.decode()))")
-        self.assertTrue(p.evaluate("document.fonts.check('bold 16px Manrope')"))
+        self.assertIn("Times New Roman", p.locator("#name").evaluate("h => getComputedStyle(h).fontFamily"))
+
+    def test_original_personal_space(self):
+        p = self.open_page()
+        self.assertEqual(p.title(), "Trọng Personal Space")
+        self.assertEqual(p.inner_text("#name").strip(), "Trọng.")
+        self.assertIn("One move at a time.", p.inner_text(".floating-one"))
+        self.assertEqual(p.get_attribute(".avatar-shell img", "src"), "images/avatar.svg")
+        self.assertEqual(p.locator("main > section").evaluate_all("a => a.map(s => s.id)"),
+                         ["home", "about", "hobbies", "blog", "gallery", "contact"])
+        self.assertEqual(p.locator("#contact a").evaluate_all("a => a.map(s => s.href)"),
+                         ["https://github.com/trongcheckmateking"])
+        self.assertEqual(p.locator(".post time").all_inner_texts(), ["10.08.2026", "16.08.2026", "22.08.2026"])
+        self.assertFalse(p.is_visible(".projects"))
+        self.assertEqual(p.locator("main img[src$='.webp']").count(), 0)
+
+    def test_profile_card(self):
+        p = self.open_page(360, 700)
+        p.click("#showQR")
+        self.assertTrue(p.is_visible("#profileQR"))
+        self.assertFalse(p.is_visible(".avatar-shell"))
+        self.assertEqual(p.get_attribute("#profileQR img", "src"), "images/qr-vi.svg")
+        p.click("#language")
+        self.assertEqual(p.get_attribute("#profileQR img", "src"), "images/qr-en.svg")
+        p.click("#hideQR")
+        self.assertTrue(p.is_visible(".avatar-shell"))
+        self.assertTrue(p.evaluate("document.activeElement.id === 'showQR'"))
+        p.keyboard.press("Enter")
+        self.assertEqual(p.get_attribute("#showQR", "aria-expanded"), "true")
+        p.keyboard.press("Escape")
+        self.assertFalse(p.is_visible("#profileQR"))
 
     def test_menu_and_theme(self):
         p = self.open_page(390)
-        p.click("#themeBtn")
-        p.reload()
         self.assertEqual(p.locator("html").get_attribute("data-theme"), "light")
         p.click("#themeBtn")
+        p.reload()
         self.assertEqual(p.locator("html").get_attribute("data-theme"), "dark")
         p.click("#menuBtn")
         self.assertTrue(p.is_visible("#nav"))
+        self.assertEqual(p.get_attribute("#menuBtn", "aria-expanded"), "true")
         p.keyboard.press("Escape")
         self.assertTrue(p.evaluate("document.activeElement.id === 'menuBtn'"))
         p.click("#menuBtn")
@@ -109,7 +151,7 @@ class ProfileTests(unittest.TestCase):
         self.assertIn("1/4", p.inner_text("#caption"))
         p.keyboard.press("ArrowRight")
         p.evaluate("document.querySelector('#fullImage').decode()")
-        self.assertIn("chess.webp", p.get_attribute("#fullImage", "src"))
+        self.assertIn("gallery-chess.svg", p.get_attribute("#fullImage", "src"))
         p.click("#viewer .close")
         self.assertFalse(p.is_visible("#viewer"))
 
@@ -130,6 +172,8 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(p.evaluate("window.shared.url"), URL)
         p.click("#copyBtn")
         self.assertEqual(p.evaluate("window.copied"), URL)
+        self.assertEqual(p.locator("#toast").evaluate("t => getComputedStyle(t).position"), "fixed")
+        self.assertEqual(p.locator("#toast").evaluate("t => getComputedStyle(t).opacity"), "1")
         p.click("#language")
         p.click("#shareBtn")
         p.click("#copyBtn")
@@ -140,47 +184,56 @@ class ProfileTests(unittest.TestCase):
     def test_language_switch_preserves_state(self):
         p = self.open_page(390)
         p.goto(self.url + "#about")
+        p.click("#openPuzzle")
         p.locator("#board button:enabled").first.click()
+        p.keyboard.press("Escape")
         p.click('[data-filter="study"]')
         p.click("#language")
         self.assertEqual(p.url, self.url + "?lang=en#about")
         self.assertEqual(p.get_attribute("html", "lang"), "en")
+        p.click("#openPuzzle")
         self.assertIn("1/3 moves", p.inner_text("#moves"))
+        p.keyboard.press("Escape")
         self.assertIn("1 post", p.inner_text("#count"))
         self.assertEqual(p.locator(".post:visible").count(), 1)
         self.assertEqual(p.get_attribute("#menuBtn", "aria-label"), "Open menu")
-        self.assertIn("Pixel art", p.get_attribute(".scene img", "alt"))
+        self.assertIn("avatar", p.get_attribute(".avatar-shell img", "alt"))
         p.click(".post:visible summary")
         self.assertTrue(p.locator("#reader .article-body p").evaluate_all(
             "ps => ps.length === 3 && ps.every(p => p.textContent === p.dataset.en)"))
         p.keyboard.press("Escape")
         p.reload()
-        self.assertIn("Hi there!", p.inner_text("#name"))
+        self.assertIn("I’m a student", p.inner_text(".hero-lead"))
         p.click("#language")
         self.assertEqual(p.url, self.url + "#about")
-        self.assertIn("Xin chào!", p.inner_text("#name"))
+        self.assertIn("Sinh viên", p.inner_text(".hero-lead"))
 
     def test_project_notes(self):
         p = self.open_page(320, 630)
+        self.assertFalse(p.is_visible(".projects"))
+        p.click("#projects > summary")
         for language in ("vi", "en"):
             if language == "en":
                 p.click("#language")
             for i, repo in enumerate(("MewLanguages", "Aura-music", "Website_Food")):
                 summary = p.locator(".case summary").nth(i)
                 summary.press("Enter")
-                self.assertTrue(p.is_visible("#caseViewer"))
-                self.assertEqual(p.inner_text("#caseTitle"), p.locator(".case h3").nth(i).text_content())
-                self.assertTrue(p.locator("#caseViewer").evaluate("d => d.scrollWidth <= d.clientWidth"))
-                links = p.locator("#caseViewer .source-links a")
+                note = p.locator(".case").nth(i)
+                self.assertTrue(note.locator(".solution").is_visible())
+                self.assertTrue(note.locator(".evidence").is_visible())
+                self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), 320)
+                links = note.locator(".source-links a:visible")
                 self.assertEqual(links.count(), 2)
                 for link in links.all():
                     self.assertRegex(link.get_attribute("href"),
                                      rf"^https://github\.com/trongcheckmateking/{repo}/blob/[a-f0-9]{{40}}/.+#L\d+-L\d+$")
-                p.keyboard.press("Escape")
-                self.assertTrue(summary.evaluate("s => s === document.activeElement"))
+                summary.press("Enter")
+                self.assertFalse(note.locator(".solution").is_visible())
 
     def test_print_and_pdf(self):
         p = self.open_page()
+        p.goto(self.url + "#projects")
+        self.assertTrue(p.is_visible(".projects"))
         for lang in ("vi", "en"):
             if lang == "en":
                 p.click("#language")
@@ -202,7 +255,9 @@ class ProfileTests(unittest.TestCase):
         p = self.open_page(init="""Object.defineProperty(window,'localStorage',{get(){throw Error('blocked')}});
             Object.defineProperty(navigator,'clipboard',{value:undefined});
             Object.defineProperty(navigator,'share',{value:undefined});""")
-        self.assertFalse(p.is_visible("#shareBtn"))
+        p.click("#shareBtn")
+        self.assertTrue(p.is_visible("#manualCopy"))
+        p.keyboard.press("Escape")
         p.click("#themeBtn")
         p.click("#copyBtn")
         self.assertEqual(p.input_value("#manualCopy input"), URL)
@@ -212,6 +267,7 @@ class ProfileTests(unittest.TestCase):
         p = self.open_page(390, js=False)
         self.assertTrue(p.is_visible("#nav"))
         self.assertFalse(p.is_visible(".puzzle"))
+        p.click("#projects > summary")
         p.locator(".case summary").first.click()
         self.assertTrue(p.is_visible(".case[open] .source-links"))
         self.assertEqual(p.locator("a[download]:visible").count(), 2)
@@ -220,6 +276,7 @@ class ProfileTests(unittest.TestCase):
 
     def test_knight_puzzles(self):
         p = self.open_page(390)
+        p.click("#openPuzzle")
         cells = p.locator("#board button")
         p.locator("#board button:enabled").first.click()
         p.click("#reset")

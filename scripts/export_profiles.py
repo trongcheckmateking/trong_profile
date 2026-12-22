@@ -3,7 +3,6 @@ import os
 from io import BytesIO
 from pathlib import Path
 
-import pymupdf
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader
 
@@ -19,11 +18,6 @@ def export(page, language):
     assert page.locator("html").get_attribute("lang") == language
     pdf = page.pdf(format="A4", print_background=True, prefer_css_page_size=True,
                    display_header_footer=False, tagged=True)
-    # Chromium embeds lossless copies of the covers. Compress only the high-DPI
-    # illustrations, leaving the text, QR vectors and link annotations intact.
-    with pymupdf.open(stream=pdf, filetype="pdf") as doc:
-        doc.rewrite_images(dpi_threshold=350, dpi_target=200, quality=85)
-        pdf = doc.tobytes(garbage=4, deflate=True)
     reader = PdfReader(BytesIO(pdf))
     if len(reader.pages) != 1:
         raise ValueError(f"{language} uses {len(reader.pages)} pages. Adjust the print layout first.")

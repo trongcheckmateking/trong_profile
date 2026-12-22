@@ -1,227 +1,495 @@
-<!doctype html>
-<html lang="vi" data-theme="dark">
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0c0e19">
-  <title>Trọng • Dự án và góc học tập</title>
-  <meta name="description" content="Trọng, sinh viên CNTT theo đuổi AI Engineering. Khám phá MEW Languages, AURA Music, Bếp nhà Dì và những ghi chép về lập trình, cờ vua, âm nhạc.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Trang cá nhân của Trọng, một sinh viên thích công nghệ, cờ vua và âm nhạc.">
+  <title>Trọng Personal Space</title>
   <link rel="canonical" href="https://trongcheckmateking.github.io/trong_profile/">
-  <meta property="og:title" content="Trọng • Dự án và góc học tập">
-  <meta property="og:description" content="Những ứng dụng mình đang làm và vài câu chuyện ngoài giờ viết code.">
-  <meta property="og:locale" content="vi_VN">
+  <meta property="og:title" content="Trọng Personal Space">
+  <meta property="og:description" content="Những thứ mình đang học, vài ván cờ và những câu chuyện nhỏ.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://trongcheckmateking.github.io/trong_profile/">
-  <meta property="og:image" content="https://trongcheckmateking.github.io/trong_profile/images/study.webp">
-  <meta property="og:image:alt" content="Góc học tập bên cửa sổ nhìn ra thành phố về đêm">
-  <link rel="icon" href="images/cat.svg" type="image/svg+xml">
+  <link rel="icon" type="image/svg+xml" href="images/avatar.svg">
   <script>
     try {
-      if (localStorage.getItem("trong-theme") === "light") document.documentElement.dataset.theme = "light";
-    } catch { /* The page also works without local storage. */ }
-    document.documentElement.classList.add("js");
+      if (localStorage.getItem("trong-theme") === "dark") document.documentElement.dataset.theme = "dark";
+    } catch { /* Storage is optional. */ }
   </script>
-  <link rel="stylesheet" href="css/style.css?v=2">
-  <link rel="stylesheet" href="css/print.css" media="not all" id="printStyles">
-  <script src="js/script.js?v=2" defer></script>
-  <script src="js/print.js" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/print.css?v=3" id="printStyles" media="not all">
+  <script src="js/script.js?v=3" defer></script>
+  <script src="js/print.js?v=3" defer></script>
 </head>
-
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
-    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
-    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
-    <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="qrIcon" viewBox="0 0 24 24"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM14 14h3v3m4-3v3m-7 4h2m4 0h1"/></symbol>
     <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.5V4m0 16v2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8M1.5 12H4m16 0h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></symbol>
     <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9.1 9.1 0 0 1 10 3.2 9.1 9.1 0 1 0 20.8 14Z"/></symbol>
-    <symbol id="github" viewBox="0 0 24 24">
-      <path fill="currentColor" stroke="none" d="M12 .9a11.3 11.3 0 0 0-3.57 22c.56.1.77-.24.77-.54v-2.12c-3.14.68-3.8-1.34-3.8-1.34-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.64 1.22 3.28.93.1-.72.4-1.22.72-1.5-2.51-.29-5.15-1.26-5.15-5.6 0-1.24.44-2.25 1.16-3.04-.11-.29-.5-1.44.11-3 0 0 .95-.3 3.11 1.16a10.8 10.8 0 0 1 5.66 0c2.15-1.46 3.1-1.16 3.1-1.16.62 1.56.23 2.71.12 3 .72.79 1.16 1.8 1.16 3.04 0 4.35-2.65 5.3-5.17 5.58.4.35.77 1.04.77 2.1v3.13c0 .3.2.65.78.54A11.3 11.3 0 0 0 12 .9Z"/>
-    </symbol>
     <symbol id="play" viewBox="0 0 24 24"><path d="M7 5v14l12-7Z" fill="currentColor"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path d="M8.5 6v12m7-12v12" stroke-width="3.5"/></symbol>
-    <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M5 12H4v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8h-1"/></symbol>
-    <symbol id="link" viewBox="0 0 24 24"><path d="M10 13a4.5 4.5 0 0 0 6.9.3l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.7 1.7M14 11a4.5 4.5 0 0 0-6.9-.3l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.7-1.7"/></symbol>
-    <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M4 14v6h6m-6 0 7-7"/></symbol>
-    <symbol id="resetIcon" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 6M4 4v6h6"/></symbol>
     <symbol id="knight" viewBox="0 0 26 26"><path fill="currentColor" stroke="none" d="M16 1v3h3v2h2v4h1v9H6v-2h2v-2h3v-2h2v-3h-2v1H9v2H5v-2H3V9h2V7h2V5h3V3h3V1h3ZM9 7v2h2V7H9ZM5 20h18v2h1v2H4v-2h1z" fill-rule="evenodd"/></symbol>
+    <symbol id="resetIcon" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 6M4 4v6h6"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
   </svg>
   <a class="skip" href="#main" data-en="Skip to content">Bỏ qua điều hướng</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#home" aria-label="Trọng, về đầu trang" data-en-label="Trọng, back to top">
-        <img src="images/cat.svg" alt="" width="40" height="37">
-        <span>Trọng<span class="accent">.</span></span>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="container nav-wrap">
+      <a href="#home" class="brand" aria-label="Trang chủ" data-en-label="Home">
+        <span class="brand-dot"></span>
+        <span>TRỌNG</span>
       </a>
+
       <nav id="nav" aria-label="Điều hướng chính" data-en-label="Main navigation">
-        <a href="#home" aria-current="location" data-en="Home">Trang chủ</a>
-        <a href="#projects" data-en="Projects">Dự án</a>
         <a href="#about" data-en="About me">Về mình</a>
+        <a href="#hobbies" data-en="Interests">Sở thích</a>
         <a href="#blog">Blog</a>
         <a href="#gallery" data-en="Gallery">Hình ảnh</a>
+        <a href="#contact" data-en="Contact">Liên hệ</a>
       </nav>
-      <div class="utilities">
-        <button class="language requires-js" id="language" lang="en" aria-label="Switch to English" title="Switch to English">EN</button>
-        <button class="icon-btn requires-js" id="themeBtn" aria-label="Bật giao diện sáng" title="Bật giao diện sáng">
-          <svg class="icon when-dark" aria-hidden="true"><use href="#sun"/></svg>
+
+      <div class="nav-actions requires-js">
+        <button id="language" lang="en" aria-label="Switch to English">EN</button>
+        <button class="icon-btn" id="shareBtn" title="Chia sẻ trang" aria-label="Chia sẻ trang" data-en-label="Share page"><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></button>
+        <button class="icon-btn" id="themeBtn" aria-label="Đổi giao diện">
           <svg class="icon when-light" aria-hidden="true"><use href="#moon"/></svg>
+          <svg class="icon when-dark" aria-hidden="true"><use href="#sun"/></svg>
         </button>
-        <a href="#contact" class="btn contact-btn"><span data-en="Contact">Liên hệ</span> <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
-        <button class="icon-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Mở menu"><span></span></button>
+        <button class="menu-btn" id="menuBtn" aria-label="Mở menu" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" id="home" aria-labelledby="name">
-      <div class="wrap intro">
-        <div class="intro-copy">
-          <p class="status"><span></span><span data-en="Open to internships">Đang tìm cơ hội thực tập</span></p>
-          <h1 id="name"><span data-en="Hi there!">Xin chào!</span> <img class="wave" width="56" height="56" src="images/wave.svg" alt=""><br><span data-en="I’m">Mình là</span> <span class="accent">Trọng.</span></h1>
-          <p class="lede"><span data-en="I’m an IT student working toward a career in">Mình học CNTT và muốn theo đuổi</span> <strong>AI Engineering</strong><span data-en=". When I’m not coding, you’ll find me playing chess or listening to music.">. Ngoài giờ viết code, mình thích chơi cờ vua và nghe nhạc.</span></p>
-          <div class="actions">
-            <a href="#projects" class="btn primary"><span data-en="View projects">Xem dự án</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a href="https://github.com/trongcheckmateking" class="btn secondary"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> GitHub</a>
+    <section class="hero" id="home">
+      <div class="container hero-layout">
+        <div class="hero-copy reveal">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span data-en="Learning, building, getting better">Đang học, đang xây dựng, đang tiến bộ</span>
           </div>
-          <div class="extras">
-            <button class="player requires-js" id="player" aria-label="Phát nhạc Đêm Sài Gòn" aria-pressed="false">
-              <span class="play-button">
-                <svg class="icon play" aria-hidden="true"><use href="#play"/></svg>
-                <svg class="icon pause" aria-hidden="true"><use href="#pause"/></svg>
+
+          <p class="kicker">Hello, I am</p>
+          <h1 id="name">
+            Trọng<span class="accent">.</span>
+          </h1>
+
+          <p class="hero-lead">
+            <span data-en="I’m a student who loves ">Sinh viên yêu </span><strong data-en="technology">công nghệ</strong><span data-en=", plays ">, thích </span><strong data-en="chess">cờ vua</strong><span data-en=", listens to ">, nghe </span><strong data-en="music">âm nhạc</strong><span data-en=" and always wants to know how things work."> và luôn tò mò về cách mọi thứ hoạt động.</span>
+          </p>
+
+          <p class="hero-note" data-en="This is where I keep the things I’m learning, the things I love and a few stories about growing up.">
+            Đây là nơi mình lưu lại những thứ đang học, những điều mình thích và
+            những câu chuyện nhỏ trong hành trình trưởng thành.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#about" class="btn btn-primary"><span data-en="Get to know me">Khám phá về mình</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="#contact" class="btn btn-ghost" data-en="Get in touch">Kết nối với mình</a>
+          </div>
+
+          <div class="quick-tags" lang="en">
+            <a href="#chess">♟ Chess</a>
+            <a href="#coding">⌨ Coding</a>
+            <a href="#music">♫ Music</a>
+            <a href="#blog">✦ Learning</a>
+          </div>
+        </div>
+
+        <div class="profile-stage reveal">
+          <div class="orb orb-one"></div>
+          <div class="orb orb-two"></div>
+
+          <article class="profile-card">
+            <div class="profile-top">
+              <span class="profile-label">Personal Profile</span>
+              <button class="profile-code requires-js" id="showQR" aria-controls="profileQR" aria-expanded="false" aria-label="Hiện mã QR" title="Hiện mã QR">#TRONG <svg class="icon" aria-hidden="true"><use href="#qrIcon"/></svg></button>
+              <noscript>#TRONG</noscript>
+            </div>
+
+            <div id="profileFront">
+              <div class="avatar-shell">
+                <img src="images/avatar.svg" alt="Ảnh minh họa đại diện của Trọng" data-en-alt="Trọng’s avatar" width="500" height="500">
+              </div>
+
+              <div class="profile-info">
+                <h2>Trọng</h2>
+                <p>Student Technology Explorer</p>
+              </div>
+
+              <div class="profile-line"></div>
+
+              <div class="profile-stats">
+                <div>
+                  <span class="stat-label">Focus</span>
+                  <strong>IT</strong>
+                </div>
+                <div>
+                  <span class="stat-label">Favorite</span>
+                  <strong>Chess</strong>
+                </div>
+                <div>
+                  <span class="stat-label">Mood</span>
+                  <strong>Music</strong>
+                </div>
+              </div>
+            </div>
+            <div id="profileQR" hidden>
+              <img src="images/qr-vi.svg" width="220" height="220" alt="Mã QR trang cá nhân của Trọng" data-en-alt="QR code for Trọng’s page">
+              <p data-en="Scan to open my page">Quét mã để mở trang của mình</p>
+              <button class="btn btn-light" id="hideQR" data-en="Back to my card">Trở về thẻ cá nhân</button>
+            </div>
+          </article>
+
+          <div class="floating-card floating-one">
+            <span>Current mindset</span>
+            <strong>One move at a time.</strong>
+          </div>
+
+          <div class="floating-card floating-two">
+            <span>Favorite icon</span>
+            <strong>♟</strong>
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-hint" href="#about" aria-label="Cuộn tới phần về mình" data-en-label="Scroll to About me">
+        <span>SCROLL</span>
+        <div class="scroll-line"></div>
+      </a>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-index">01</span>
+            <span class="eyebrow" data-en="ABOUT ME">VỀ MÌNH</span>
+          </div>
+          <h2><span data-en="I like things that make me ">Mình thích những thứ khiến mình phải </span><strong data-en="think">suy nghĩ</strong><span data-en=" and "> và </span><strong data-en="build something.">tạo ra điều gì đó.</strong></h2>
+        </div>
+
+        <div class="about-bento">
+          <article class="bento-card bento-intro reveal">
+            <div class="card-topline">
+              <span>Introduction</span>
+              <span aria-hidden="true" class="down-right"><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></span>
+            </div>
+            <h3 data-en="Hi, I’m Trọng.">Xin chào, mình là Trọng.</h3>
+            <p data-en="I’m a student learning the basics of technology. I love watching an idea turn into something I can see, use and keep improving.">
+              Hiện tại mình là sinh viên và đang từng bước xây nền tảng về công nghệ.
+              Mình thích cảm giác biến một ý tưởng thành thứ có thể nhìn thấy, sử dụng và cải thiện.
+            </p>
+            <p data-en="Away from my computer I usually play chess, listen to music or read up on a new subject just because it caught my eye.">
+              Khi không ngồi trước máy tính, mình thường chơi cờ vua, nghe nhạc hoặc tìm hiểu
+              một chủ đề mới chỉ vì... thấy nó thú vị.
+            </p>
+          </article>
+
+          <article class="bento-card bento-quote reveal">
+            <span class="quote-mark">“</span>
+            <blockquote data-en="I don’t have to be good at it right away. I just want to understand a little more tomorrow.">Không cần giỏi ngay từ đầu. Chỉ cần ngày mai hiểu nhiều hơn hôm nay.</blockquote>
+          </article>
+
+          <article class="bento-card bento-goal reveal">
+            <span class="mini-label">Current Goal</span>
+            <div class="goal-circle">
+              <span class="up" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+            </div>
+            <h3 data-en="Get the basics right">Học chắc nền tảng</h3>
+            <p data-en="One thing at a time. Understand it well enough to use it and remember it.">Không chạy theo quá nhiều thứ cùng lúc. Hiểu sâu, làm được và nhớ lâu.</p>
+          </article>
+
+          <article class="bento-card bento-now reveal">
+            <span class="mini-label">Right Now</span>
+            <div class="now-list">
+              <div><span>01</span><p data-en="Learn programming and web development">Học lập trình & web</p></div>
+              <div><span>02</span><p data-en="Improve my English">Cải thiện tiếng Anh</p></div>
+              <div><span>03</span><p data-en="Play better chess">Chơi cờ tốt hơn</p></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="hobbies">
+      <div class="container">
+        <div class="section-head light reveal">
+          <div>
+            <span class="section-index">02</span>
+            <span class="eyebrow" data-en="Interests">Sở thích</span>
+          </div>
+          <h2><span data-en="Three things I can spend hours on and still ">Ba thứ mình có thể dành hàng giờ mà vẫn thấy </span><strong data-en="want more of.">chưa đủ.</strong></h2>
+        </div>
+
+        <div class="hobby-stack">
+          <article class="hobby-row reveal" id="chess">
+            <div class="hobby-no">01</div>
+            <div class="hobby-thumb">
+              <img src="images/chess.svg" alt="" loading="lazy" width="800" height="600">
+            </div>
+            <div class="hobby-text">
+              <span class="mini-label">Strategy</span>
+              <h3 data-en="Chess">Cờ vua</h3>
+              <p data-en="I love that every move has a reason. A good position makes me look carefully, think ahead and take my time before deciding.">
+                Mình thích việc mỗi nước đi đều có lý do. Một thế cờ tốt buộc mình quan sát,
+                dự đoán và kiên nhẫn trước khi quyết định.
+              </p>
+              <button id="openPuzzle" class="hobby-link requires-js" aria-haspopup="dialog"><span data-en="Try a knight puzzle">Thử một thế cờ</span> <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></button>
+            </div>
+            <div class="hobby-symbol" aria-hidden="true">♟</div>
+          </article>
+
+          <article class="hobby-row reveal" id="coding">
+            <div class="hobby-no">02</div>
+            <div class="hobby-thumb">
+              <img src="images/coding.svg" alt="" loading="lazy" width="800" height="600">
+            </div>
+            <div class="hobby-text">
+              <span class="mini-label">Build</span>
+              <h3 data-en="Technology">Công nghệ</h3>
+              <p data-en="What I love about coding is watching a vague idea turn into something that works, one fix at a time.">
+                Viết code thú vị ở chỗ một ý tưởng mơ hồ có thể dần trở thành một sản phẩm
+                hoạt động thật sự chỉ sau nhiều lần thử và sửa.
+              </p>
+              <details id="projects">
+                <summary class="hobby-link"><span data-en="Things I’ve made">Dự án mình làm</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></summary>
+                <div class="projects">
+                  <article data-topic-vi="Học ngoại ngữ" data-topic-en="Language learning">
+                    <h4><a class="project" href="https://github.com/trongcheckmateking/MewLanguages">MEW Languages <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a></h4>
+                    <p data-en="I use MEW to save the English questions I get wrong and try them again the next day.">Mình dùng MEW để lưu những câu tiếng Anh làm sai, hôm sau mở ra làm lại.</p>
+                    <ul class="tools"><li>JavaScript</li><li>Node.js</li><li>Supabase</li></ul>
+                    <details class="case">
+                      <summary><span data-en="What fits into a 30-minute study session?">Nên ôn bài nào trong 30 phút?</span></summary>
+                      <div class="case-body">
+                        <p class="solution" data-en="Mew ranks three activities using a set of rules. A running exam takes priority over the learner’s chosen skill, followed by unfinished lessons and missed questions.">Mew dùng quy tắc ưu tiên để xếp ba hoạt động. Đề đang tính giờ được ưu tiên trước kỹ năng người học đã chọn, sau đó mới đến bài dở và câu sai.</p>
+                        <p class="evidence" data-en="A 30-minute session splits into 15, 10 and 5 minutes. Tests check that the tasks add up to the chosen session length across 25 levels and all three durations of 15, 30 and 45 minutes.">Với buổi học 30 phút, Mew chia thời gian thành 15, 10 và 5 phút. Bộ kiểm thử đối chiếu tổng thời lượng ở 25 cấp độ cho cả ba lựa chọn 15, 30 và 45 phút.</p>
+                        <div class="source-links">
+                          <a href="https://github.com/trongcheckmateking/MewLanguages/blob/7013e4ce887835e0e8b29a1c3d4df3cb82984b21/dist/client/features/mentor/mentor-model.mjs#L253-L278" class="text-link"><span data-en="Source code">Mã nguồn</span> <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+                          <a href="https://github.com/trongcheckmateking/MewLanguages/blob/7013e4ce887835e0e8b29a1c3d4df3cb82984b21/tests/mentor-adaptive.test.mjs#L37-L96" class="text-link"><span data-en="Test file">Bài kiểm thử</span> <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+                        </div>
+                      </div>
+                    </details>
+                  </article>
+                  <article data-topic-vi="Phát nhạc" data-topic-en="Music streaming">
+                    <h4><a class="project" href="https://github.com/trongcheckmateking/Aura-music">AURA Music <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a></h4>
+                    <p data-en="In AURA I can search for Vietnamese songs without accents, save my favorites and adjust the EQ as I listen.">Trong AURA, mình có thể tìm nhạc bằng từ khóa không dấu, lưu bài yêu thích và chỉnh âm ngay lúc nghe.</p>
+                    <ul class="tools"><li>React</li><li>TypeScript</li><li>Rust</li><li>WebAssembly</li></ul>
+                    <details class="case">
+                      <summary><span data-en="How do you change the EQ while music is playing?">Làm sao chỉnh âm khi nhạc đang phát?</span></summary>
+                      <div class="case-body">
+                        <p class="solution" data-en="AURA runs a Rust audio filter in the browser via WebAssembly. It eases into new settings over 24 milliseconds to reduce clicks as the listener adjusts the equalizer.">AURA chạy bộ lọc Rust trong trình duyệt qua WebAssembly. Khi người nghe đổi mức âm, bộ lọc chuyển dần sang thông số mới trong 24 mili giây để hạn chế tiếng lách tách.</p>
+                        <p class="evidence" data-en="Tests apply a 6 dB boost and cut to each of 10 bands at 44.1, 48 and 96 kHz. A signal on the left channel must leave the right channel silent.">Bộ kiểm thử tăng và giảm 6 dB trên cả 10 dải tần ở các tần số lấy mẫu 44,1 kHz, 48 kHz và 96 kHz. Khi chỉ phát tín hiệu ở kênh trái, bài kiểm tra xác nhận kênh phải vẫn im lặng.</p>
+                        <div class="source-links">
+                          <a href="https://github.com/trongcheckmateking/Aura-music/blob/983e415179a2ee0aec39b23cfce7f20fcd1aaa0b/dsp/lib.rs#L113-L190" class="text-link"><span data-en="Source code">Mã nguồn</span> <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+                          <a href="https://github.com/trongcheckmateking/Aura-music/blob/983e415179a2ee0aec39b23cfce7f20fcd1aaa0b/tests/sound.mjs#L8-L76" class="text-link"><span data-en="Test file">Bài kiểm thử</span> <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+                        </div>
+                      </div>
+                    </details>
+                  </article>
+                  <article data-topic-vi="Đặt món" data-topic-en="Food ordering">
+                    <h4><a class="project" href="https://github.com/trongcheckmateking/Website_Food">Bếp nhà Dì <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a></h4>
+                    <p data-en="I built this for my aunt’s food shop. Customers place orders and she confirms them on her phone.">Mình làm trang này cho quán của dì. Khách chọn món, dì xem và chốt đơn trên điện thoại.</p>
+                    <ul class="tools"><li>Rust</li><li>Axum</li><li>PostgreSQL</li></ul>
+                    <details class="case">
+                      <summary><span data-en="What if two people order the last serving?">Hai khách cùng đặt phần cuối thì sao?</span></summary>
+                      <div class="case-body">
+                        <p class="solution" data-en="The Rust API checks and decrements stock in one PostgreSQL statement. Stock changes and order creation share a transaction, so a failed order leaves inventory untouched.">API viết bằng Rust dùng một câu lệnh PostgreSQL để kiểm tra và trừ số phần còn lại. Việc trừ kho và tạo đơn nằm trong cùng một giao dịch, nên nếu tạo đơn thất bại thì tồn kho không đổi.</p>
+                        <p class="evidence" data-en="A test sends two orders at once for the last serving. Only one order should succeed. Cancelling it must put that serving back on the menu.">Bài kiểm thử gửi hai yêu cầu cùng lúc khi còn một phần. Chỉ một đơn được tạo. Khi khách hủy đơn đó, số phần còn lại phải trở về một.</p>
+                        <div class="source-links">
+                          <a href="https://github.com/trongcheckmateking/Website_Food/blob/321ae1a259fec04a3c54f5adaa09bd5e4a7765e0/backend/src/orders.rs#L72-L104" class="text-link"><span data-en="Source code">Mã nguồn</span> <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+                          <a href="https://github.com/trongcheckmateking/Website_Food/blob/321ae1a259fec04a3c54f5adaa09bd5e4a7765e0/backend/tests/smoke.py#L99-L130" class="text-link"><span data-en="Test file">Bài kiểm thử</span> <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+                        </div>
+                      </div>
+                    </details>
+                  </article>
+                </div>
+                <a class="text-link" id="profilePdf" href="profiles/Trong-VI.pdf" download data-en="Download project notes (PDF)">Tải bản giới thiệu dự án (PDF)</a>
+                <noscript><a class="text-link" href="profiles/Trong-EN.pdf" lang="en" download>English PDF</a></noscript>
+              </details>
+            </div>
+            <div class="hobby-symbol" aria-hidden="true">&lt;/&gt;</div>
+          </article>
+
+          <article class="hobby-row reveal" id="music">
+            <div class="hobby-no">03</div>
+            <div class="hobby-thumb">
+              <img src="images/music.svg" alt="" loading="lazy" width="800" height="600">
+            </div>
+            <div class="hobby-text">
+              <span class="mini-label">Reset</span>
+              <h3 data-en="Music">Âm nhạc</h3>
+              <p data-en="Whether I need to focus or just take a break, putting on some music is the quickest way to change my mood.">
+                Khi cần tập trung hay đơn giản muốn nghỉ một chút, âm nhạc luôn là thứ giúp
+                mình chuyển trạng thái nhanh nhất.
+              </p>
+              <button id="player" class="hobby-link requires-js" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#play"/></svg><svg class="icon" aria-hidden="true"><use href="#pause"/></svg><span data-en="Play Đêm Sài Gòn">Nghe Đêm Sài Gòn</span>
+              </button>
+              <audio id="lofi" src="audio/dem-sai-gon.mp3" preload="none" loop></audio>
+            </div>
+            <div class="hobby-symbol" aria-hidden="true">♫</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="blog">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-index">03</span>
+            <span class="eyebrow" data-en="BLOG &amp; NOTES">BLOG & TÂM SỰ</span>
+          </div>
+          <h2><span data-en="A few thoughts I’d like to ">Một vài suy nghĩ mình muốn </span><strong data-en="hold on to.">giữ lại.</strong></h2>
+        </div>
+
+        <div class="blog-toolbar reveal requires-js">
+          <div class="filter-group" role="group" aria-label="Lọc bài viết" data-en-label="Filter posts">
+            <button class="filter" aria-pressed="true" data-filter="all" data-en="All">Tất cả</button>
+            <button class="filter" aria-pressed="false" data-filter="study" data-en="Learning">Học tập</button>
+            <button class="filter" aria-pressed="false" data-filter="life" data-en="Life">Cuộc sống</button>
+            <button class="filter" aria-pressed="false" data-filter="hobby" data-en="Hobbies">Sở thích</button>
+          </div>
+          <span class="blog-count" role="status" id="count"></span>
+        </div>
+
+        <div class="blog-list">
+          <details class="post reveal" data-category="study">
+            <summary class="post-row">
+              <span class="post-index">01</span>
+              <span class="post-meta">
+                <span class="category" data-en="Learning">Học tập</span>
+                <time datetime="2026-08-10" data-en="Aug 10, 2026">10.08.2026</time>
               </span>
-              <span class="track">Đêm Sài Gòn <span>· Lo-fi</span></span>
-              <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            </button>
-            <a id="profilePdf" href="profiles/Trong-VI.pdf" download>
-              <svg class="icon" aria-hidden="true"><use href="#download"/></svg>
-              <span data-en="Profile PDF">Hồ sơ PDF</span>
-            </a>
-            <noscript><a href="profiles/Trong-EN.pdf" lang="en" download>English PDF</a></noscript>
+              <span class="post-title" data-en="Learning slowly is still progress.">Học chậm không có nghĩa là đứng yên.</span>
+              <span class="post-arrow"><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></span>
+            </summary>
+            <div class="article-body post-body">
+              <p data-en="Some lessons take a few readings to sink in. That used to frustrate me, but I’ve grown to care more about understanding the idea than how quickly I get there.">Có những bài mình cần đọc lại nhiều lần mới hiểu. Trước đây mình khá sốt ruột vì điều đó, nhưng sau này mình nhận ra tốc độ không quan trọng bằng việc thật sự hiểu vấn đề.</p>
+              <p data-en="Now I break the tricky parts into smaller steps, explain them in my own words and give them another try with my notes closed.">Mình bắt đầu chia những phần khó thành các bước nhỏ hơn, tự giải thích lại bằng lời của mình và thử làm lại mà không nhìn tài liệu.</p>
+              <p data-en="Progress can be hard to spot in a single day. A few weeks later, something that once felt impossible can start to feel familiar.">Tiến bộ đôi khi không rõ trong một ngày. Nhưng nếu nhìn lại sau vài tuần, những thứ từng rất khó có thể đã trở thành điều quen thuộc.</p>
+            </div>
+          </details>
+          <details class="post reveal" data-category="hobby">
+            <summary class="post-row">
+              <span class="post-index">02</span>
+              <span class="post-meta">
+                <span class="category" data-en="Hobbies">Sở thích</span>
+                <time datetime="2026-08-16" data-en="Aug 16, 2026">16.08.2026</time>
+              </span>
+              <span class="post-title" data-en="How did chess teach me patience?">Cờ vua dạy mình kiên nhẫn như thế nào?</span>
+              <span class="post-arrow"><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></span>
+            </summary>
+            <div class="article-body post-body">
+              <p data-en="A move can look brilliant at first glance. Chess has taught me to pause and take a second look before I commit.">Một nước đi nhìn có vẻ hay chưa chắc là nước đi tốt nhất. Cờ vua khiến mình tập thói quen quan sát kỹ hơn trước khi quyết định.</p>
+              <p data-en="I enjoy working through the questions. What is my opponent threatening? Which pieces are undefended? What will the board look like in a few moves?">Mình thích cảm giác phải nghĩ xem đối thủ đang đe dọa gì, quân nào chưa được bảo vệ và điều gì sẽ xảy ra sau vài nước tiếp theo.</p>
+              <p data-en="I learn the most when I go back through my mistakes after a game, especially one I lost.">Sau mỗi ván, đặc biệt là những ván thua, xem lại sai lầm luôn là phần khiến mình học được nhiều nhất.</p>
+            </div>
+          </details>
+          <details class="post reveal" data-category="life">
+            <summary class="post-row">
+              <span class="post-index">03</span>
+              <span class="post-meta">
+                <span class="category" data-en="Life">Cuộc sống</span>
+                <time datetime="2026-08-22" data-en="Aug 22, 2026">22.08.2026</time>
+              </span>
+              <span class="post-title" data-en="An ordinary day is worth remembering.">Một ngày bình thường cũng đáng để nhớ.</span>
+              <span class="post-arrow"><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></span>
+            </summary>
+            <div class="article-body post-body">
+              <p data-en="Some days, finishing one assignment, hearing a great song or having a good conversation is enough to make me happy.">Không phải ngày nào cũng cần có thành tích lớn. Đôi khi một ngày tốt chỉ đơn giản là hoàn thành được một bài tập, nghe một bài hát hay hoặc có một cuộc trò chuyện vui.</p>
+              <p data-en="I want this site to hold on to those little things. They’re easy to overlook, even though they make up so much of my day.">Mình muốn dùng trang web này để giữ lại những điều nhỏ như vậy. Chúng không quá đặc biệt, nhưng lại là những thứ tạo nên cuộc sống mỗi ngày.</p>
+              <p data-en="Maybe years from now, those ordinary moments will be the ones I remember best.">Có lẽ sau này khi nhìn lại, chính những khoảnh khắc bình thường ấy mới là thứ khiến mình thấy đáng nhớ.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-index">04</span>
+            <span class="eyebrow" data-en="GALLERY">HÌNH ẢNH</span>
           </div>
-          <audio id="lofi" src="audio/dem-sai-gon.mp3" preload="none" loop></audio>
+          <h2><span data-en="The little things that make this ">Những mảnh ghép nhỏ tạo nên </span><strong data-en="my corner.">góc của mình.</strong></h2>
         </div>
-        <div class="scene">
-          <span class="spark" aria-hidden="true"></span><span class="spark" aria-hidden="true"></span>
-          <span class="spark" aria-hidden="true"></span><span class="spark" aria-hidden="true"></span>
-          <img src="images/desk.webp" alt="Tranh pixel một góc học tập về đêm với máy tính, bàn cờ và mèo cam ngủ dưới đèn" data-en-alt="Pixel art of a desk at night with a computer, a chessboard and a sleeping orange cat" width="1374" height="1145" fetchpriority="high">
+
+        <div class="gallery-masonry">
+          <a class="shot shot-tall reveal" href="images/gallery-study.svg">
+            <img src="images/gallery-study.svg" loading="lazy" data-en-alt="Study corner" alt="Góc học tập">
+            <span><b>01</b> <span class="shot-title" data-en="Study corner">Góc học tập</span></span>
+          </a>
+
+          <a class="shot reveal" href="images/gallery-chess.svg">
+            <img src="images/gallery-chess.svg" loading="lazy" data-en-alt="Chess" alt="Cờ vua">
+            <span><b>02</b> <span class="shot-title" data-en="A game of chess">Một ván cờ</span></span>
+          </a>
+
+          <a class="shot reveal" href="images/gallery-music.svg">
+            <img src="images/gallery-music.svg" loading="lazy" data-en-alt="Music" alt="Âm nhạc">
+            <span><b>03</b> <span class="shot-title" data-en="Playlist">Playlist</span></span>
+          </a>
+
+          <a class="shot shot-wide reveal" href="images/gallery-sunset.svg">
+            <img src="images/gallery-sunset.svg" loading="lazy" data-en-alt="Sunset" alt="Hoàng hôn">
+            <span><b>04</b> <span class="shot-title" data-en="A moment of peace">Một chút bình yên</span></span>
+          </a>
         </div>
+
       </div>
     </section>
 
-    <section class="wrap section" id="projects" aria-labelledby="projectTitle">
-      <div class="heading">
-        <h2 id="projectTitle">
-          <svg class="pixel" viewBox="0 0 24 22" aria-hidden="true">
-            <path fill="#8369cf" d="M1 2h8v1h2v2h11v14H1z"/>
-            <path fill="#c8b7ff" d="M2 3h6v1h2v2h11v11H2z"/>
-            <path fill="#f4efff" d="M4 7h15v5H4z"/>
-            <path fill="#a88df3" d="M3 9h21v3h-1v4h-1v3H1v-3h1v-4h1z"/>
-            <path fill="#d9caff" d="M3 9h21v1H3z"/><path fill="#7055b6" d="M1 19h21v1H1z"/>
-          </svg>
-          <span data-en="Featured projects">Dự án nổi bật</span>
-        </h2>
-        <a class="text-link" href="https://github.com/trongcheckmateking?tab=repositories"><span data-en="All projects on GitHub">Tất cả trên GitHub</span> <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
-      </div>
-      <div class="projects">
-        <article data-topic-vi="Học ngoại ngữ" data-topic-en="Language learning">
-          <a class="project" href="https://github.com/trongcheckmateking/MewLanguages">
-            <div class="cover"><img src="images/mew.webp" width="840" height="420" alt="" loading="lazy"></div>
-            <div class="summary">
-              <h3>MEW Languages <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></h3>
-              <p data-en="Short English, Chinese and Japanese lessons. Mew keeps track of missed questions and suggests what to review next.">Học tiếng Anh, Trung và Nhật qua các bài luyện ngắn. Mew ghi lại câu sai để gợi ý bài ôn tiếp theo.</p>
-              <ul class="tools"><li>JavaScript</li><li>Node.js</li><li>Supabase</li></ul>
-            </div>
-          </a>
-          <details class="case">
-            <summary><span data-en="How it works">Cách hoạt động</span><span class="sr-only"> · MEW Languages</span>
-              <svg class="icon right" aria-hidden="true"><use href="#arrow"/></svg>
-            </summary>
-            <div class="case-body">
-              <h3 data-en="What fits into a 30-minute study session?">Nên ôn bài nào trong 30 phút?</h3>
-              <p class="problem" data-en="A learner might have a timed exam in progress, questions to revisit and a speaking goal. Mew has to decide what comes first.">Người học có thể đang làm dở một đề thi, còn câu sai từ buổi trước hoặc muốn tập nói. Mew cần chọn việc nào nên làm trước.</p>
-              <h4 data-en="Implementation">Cách xử lý</h4>
-              <p class="solution" data-en="Mew ranks three activities using a set of rules. A running exam takes priority over the learner’s chosen skill, followed by unfinished lessons and missed questions.">Mew dùng quy tắc ưu tiên để xếp ba hoạt động. Đề đang tính giờ được ưu tiên trước kỹ năng người học đã chọn, sau đó mới đến bài dở và câu sai.</p>
-              <h4 data-en="What the tests check">Tình huống kiểm thử</h4>
-              <p class="evidence" data-en="A 30-minute session splits into 15, 10 and 5 minutes. Tests check that the tasks add up to the chosen session length across 25 levels and all three durations of 15, 30 and 45 minutes.">Với buổi học 30 phút, Mew chia thời gian thành 15, 10 và 5 phút. Bộ kiểm thử đối chiếu tổng thời lượng ở 25 cấp độ cho cả ba lựa chọn 15, 30 và 45 phút.</p>
-              <div class="source-links">
-                <a href="https://github.com/trongcheckmateking/MewLanguages/blob/7013e4ce887835e0e8b29a1c3d4df3cb82984b21/dist/client/features/mentor/mentor-model.mjs#L253-L278" class="text-link"><span data-en="Source code">Mã nguồn</span> <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
-                <a href="https://github.com/trongcheckmateking/MewLanguages/blob/7013e4ce887835e0e8b29a1c3d4df3cb82984b21/tests/mentor-adaptive.test.mjs#L37-L96" class="text-link"><span data-en="Test file">Bài kiểm thử</span> <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
-              </div>
-            </div>
-          </details>
-        </article>
-        <article data-topic-vi="Phát nhạc" data-topic-en="Music streaming">
-          <a class="project" href="https://github.com/trongcheckmateking/Aura-music">
-            <div class="cover"><img src="images/aura.webp" width="840" height="420" alt="" loading="lazy"></div>
-            <div class="summary">
-              <h3>AURA Music <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></h3>
-              <p data-en="Artists publish their own music. Listeners can search for Vietnamese titles without typing accents and save their favorite tracks.">Nơi nghệ sĩ tự phát hành nhạc. Người nghe có thể tìm bài bằng từ khóa không dấu và lưu những bài yêu thích.</p>
-              <ul class="tools"><li>React</li><li>TypeScript</li><li>Rust</li><li>WebAssembly</li></ul>
-            </div>
-          </a>
-          <details class="case">
-            <summary><span data-en="How it works">Cách hoạt động</span><span class="sr-only"> · AURA Music</span>
-              <svg class="icon right" aria-hidden="true"><use href="#arrow"/></svg>
-            </summary>
-            <div class="case-body">
-              <h3 data-en="How do you change the EQ while music is playing?">Làm sao chỉnh âm khi nhạc đang phát?</h3>
-              <p class="problem" data-en="Moving an equalizer slider can cause a click if the audio filter jumps straight to its new settings.">Kéo thanh chỉnh âm khi đang nghe có thể gây tiếng lách tách nếu bộ lọc đổi thông số ngay lập tức.</p>
-              <h4 data-en="Implementation">Cách xử lý</h4>
-              <p class="solution" data-en="AURA runs a Rust audio filter in the browser via WebAssembly. It eases into new settings over 24 milliseconds to reduce clicks as the listener adjusts the equalizer.">AURA chạy bộ lọc Rust trong trình duyệt qua WebAssembly. Khi người nghe đổi mức âm, bộ lọc chuyển dần sang thông số mới trong 24 mili giây để hạn chế tiếng lách tách.</p>
-              <h4 data-en="What the tests check">Tình huống kiểm thử</h4>
-              <p class="evidence" data-en="Tests apply a 6 dB boost and cut to each of 10 bands at 44.1, 48 and 96 kHz. A signal on the left channel must leave the right channel silent.">Bộ kiểm thử tăng và giảm 6 dB trên cả 10 dải tần ở các tần số lấy mẫu 44,1 kHz, 48 kHz và 96 kHz. Khi chỉ phát tín hiệu ở kênh trái, bài kiểm tra xác nhận kênh phải vẫn im lặng.</p>
-              <div class="source-links">
-                <a href="https://github.com/trongcheckmateking/Aura-music/blob/983e415179a2ee0aec39b23cfce7f20fcd1aaa0b/dsp/lib.rs#L113-L190" class="text-link"><span data-en="Source code">Mã nguồn</span> <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
-                <a href="https://github.com/trongcheckmateking/Aura-music/blob/983e415179a2ee0aec39b23cfce7f20fcd1aaa0b/tests/sound.mjs#L8-L76" class="text-link"><span data-en="Test file">Bài kiểm thử</span> <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
-              </div>
-            </div>
-          </details>
-        </article>
-        <article data-topic-vi="Đặt món" data-topic-en="Food ordering">
-          <a class="project" href="https://github.com/trongcheckmateking/Website_Food">
-            <div class="cover"><img src="images/bep.webp" width="840" height="420" alt="" loading="lazy"></div>
-            <div class="summary">
-              <h3>Bếp nhà Dì <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></h3>
-              <p data-en="An ordering site I built for my aunt’s food shop. Customers choose pickup or delivery, and she confirms orders on her phone.">Trang đặt món mình làm cho quán của dì. Khách chọn món và cách nhận hàng, dì chốt đơn ngay trên điện thoại.</p>
-              <ul class="tools"><li>Rust</li><li>Axum</li><li>PostgreSQL</li></ul>
-            </div>
-          </a>
-          <details class="case">
-            <summary><span data-en="How it works">Cách hoạt động</span><span class="sr-only"> · Bếp nhà Dì</span>
-              <svg class="icon right" aria-hidden="true"><use href="#arrow"/></svg>
-            </summary>
-            <div class="case-body">
-              <h3 data-en="What if two people order the last serving?">Hai khách cùng đặt phần cuối thì sao?</h3>
-              <p class="problem" data-en="The menu shows one serving of tofu left when both customers open it. Checking availability only in the browser could let both customers buy it.">Lúc cả hai mở thực đơn, quán vẫn còn một phần đậu hũ. Nếu chỉ kiểm tra số lượng trên màn hình, cả hai khách đều có thể đặt phần đó.</p>
-              <h4 data-en="Implementation">Cách xử lý</h4>
-              <p class="solution" data-en="The Rust API checks and decrements stock in one PostgreSQL statement. Stock changes and order creation share a transaction, so a failed order leaves inventory untouched.">API viết bằng Rust dùng một câu lệnh PostgreSQL để kiểm tra và trừ số phần còn lại. Việc trừ kho và tạo đơn nằm trong cùng một giao dịch, nên nếu tạo đơn thất bại thì tồn kho không đổi.</p>
-              <h4 data-en="What the tests check">Tình huống kiểm thử</h4>
-              <p class="evidence" data-en="A test sends two orders at once for the last serving. Only one order should succeed. Cancelling it must put that serving back on the menu.">Bài kiểm thử gửi hai yêu cầu cùng lúc khi còn một phần. Chỉ một đơn được tạo. Khi khách hủy đơn đó, số phần còn lại phải trở về một.</p>
-              <div class="source-links">
-                <a href="https://github.com/trongcheckmateking/Website_Food/blob/321ae1a259fec04a3c54f5adaa09bd5e4a7765e0/backend/src/orders.rs#L72-L104" class="text-link"><span data-en="Source code">Mã nguồn</span> <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
-                <a href="https://github.com/trongcheckmateking/Website_Food/blob/321ae1a259fec04a3c54f5adaa09bd5e4a7765e0/backend/tests/smoke.py#L99-L130" class="text-link"><span data-en="Test file">Bài kiểm thử</span> <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
-              </div>
-            </div>
-          </details>
-        </article>
-      </div>
-    </section>
+    <section class="contact-section" id="contact">
+      <div class="container contact-card reveal">
+        <div>
+          <span class="section-index">05</span>
+          <span class="eyebrow">Let’s Connect</span>
+        </div>
 
-    <section class="wrap section about" id="about" aria-labelledby="aboutTitle">
-      <div>
-        <h2 id="aboutTitle"><img src="images/cat.svg" alt="" width="36" height="33"><span data-en="About me">Về mình</span></h2>
-        <p data-en="I learn to code by building things I want to use. When I study English, I want to know which questions I keep missing so I can try them again tomorrow. That’s one of my favorite parts of MEW.">Mình học lập trình bằng cách làm những thứ mình muốn dùng. Khi ôn tiếng Anh, mình muốn biết câu nào hay sai để hôm sau luyện lại. Đó cũng là một trong những điều mình thích nhất ở MEW.</p>
-        <p data-en="I’m learning Python and the fundamentals of machine learning. I’m particularly curious about how to choose the right exercise for each learner.">Giờ mình đang học Python và các kiến thức nền tảng về học máy. Mình muốn tìm hiểu cách chọn bài luyện phù hợp với từng người học.</p>
-        <div id="hobbies">
-          <h3 data-en="Away from the keyboard">Ngoài giờ học</h3>
-          <p data-en="I like to put on my headphones, pick a track and replay a chess game I just lost. I’m always looking for the move that turned the game around.">Mình thường đeo tai nghe, bật một bản nhạc và xem lại ván cờ vừa thua. Mình thích tìm xem từ nước nào thế cờ bắt đầu đổi chiều.</p>
-          <a class="text-link" href="https://github.com/trongcheckmateking/game-hub-rust"><span data-en="Explore chess in Game Hub">Xem cờ vua trong Game Hub</span> <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+        <h2 data-en="A little more about me, one tap away.">Một cái chạm để biết thêm về mình.</h2>
+        <p data-en="I keep my code on GitHub. If you want to see what I’m building or working through, come take a look.">
+          Mình để code trên GitHub. Nếu bạn tò mò mình đang làm gì, ghé qua xem nhé.
+        </p>
+
+        <div class="contact-actions">
+          <a class="btn btn-light" href="https://github.com/trongcheckmateking">GitHub <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+          <button class="btn btn-outline-light requires-js" id="copyBtn" data-en="Copy link">Sao chép link</button>
+        </div>
+
+        <div class="social-line">
+          <span>Vietnam</span>
+          <span>Student</span>
+          <span>Technology</span>
+          <span>Chess</span>
         </div>
       </div>
-      <div class="puzzle requires-js" aria-labelledby="puzzleTitle" role="group">
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <p>© <span id="year"></span> Trọng</p>
+      <p>HTML · CSS · JavaScript</p>
+      <a href="#home">Back to top <span class="up"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></a>
+    </div>
+  </footer>
+
+  <dialog id="puzzle" aria-labelledby="puzzleTitle">
+      <div class="puzzle">
         <div class="puzzle-top">
-          <h3 id="puzzleTitle" data-en="Knight challenge">Thử thách quân mã</h3>
+          <h2 id="puzzleTitle" data-en="Knight challenge">Thử thách quân mã</h2>
           <button class="icon-btn" id="reset" title="Chơi lại" aria-label="Chơi lại" data-en-label="Restart puzzle"><svg class="icon" aria-hidden="true"><use href="#resetIcon"/></svg></button>
+          <button class="close icon-btn" aria-label="Đóng" data-en-label="Close" autofocus><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
         </div>
         <p id="hint">Đưa mã tới ngôi sao trong 3 nước. Chọn một ô có chấm để đi.</p>
         <div id="board" role="group" aria-label="Bàn cờ 5 nhân 5" data-en-label="Five by five chessboard" aria-describedby="hint"></div>
@@ -229,141 +497,22 @@
           <output id="moves" aria-live="polite"></output>
           <button class="text-link" id="nextPuzzle"><span data-en="Next puzzle">Đổi thế cờ</span> <svg class="icon right" aria-hidden="true"><use href="#arrow"/></svg></button>
         </div>
+        <a class="game-hub text-link" href="https://github.com/trongcheckmateking/game-hub-rust"><span data-en="Chess in Game Hub">Cờ vua trong Game Hub</span> <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
       </div>
-    </section>
-
-    <section class="wrap section" id="blog" aria-labelledby="blogTitle">
-      <div class="heading">
-        <h2 id="blogTitle">
-          <svg class="pixel" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#d27e43" d="M3 3h2V2h15v20H3z"/>
-            <path fill="#fff2c3" d="M4 17h15v4H4z"/>
-            <path fill="#ffbf62" d="M3 3h2V2h15v15H5v1H3z"/>
-            <path fill="#ffde95" d="M6 2h1v15H6z"/><path fill="#926058" d="M10 6h7v2h-7zm0 4h5v1h-5z"/>
-            <path fill="#ee716a" d="M13 18h4v5h-1v-1h-2v1h-1z"/>
-          </svg>
-          <span data-en="My blog">Blog của mình</span>
-        </h2>
-        <div class="filters requires-js" role="group" aria-label="Lọc bài viết" data-en-label="Filter posts">
-          <button data-filter="all" aria-pressed="true" data-en="All">Tất cả</button>
-          <button data-filter="study" aria-pressed="false" data-en="Learning">Học tập</button>
-          <button data-filter="life" aria-pressed="false" data-en="Life">Cuộc sống</button>
-          <button data-filter="hobby" aria-pressed="false" data-en="Hobbies">Sở thích</button>
-        </div>
-      </div>
-      <p class="sr-only" id="count" role="status"></p>
-      <div class="posts">
-        <details class="post" data-category="life">
-          <summary>
-            <time datetime="2026-08-22" data-en="Aug 22, 2026">22.08.2026</time>
-            <span class="post-title" data-en="An ordinary day is worth remembering.">Một ngày bình thường cũng đáng để nhớ.</span>
-            <span class="category" data-en="Life">Cuộc sống</span>
-            <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
-          </summary>
-          <div class="article-body">
-            <p data-en="Some days, finishing one assignment, hearing a great song or having a good conversation is enough to make me happy.">Không phải ngày nào cũng cần có thành tích lớn. Đôi khi một ngày tốt chỉ đơn giản là hoàn thành được một bài tập, nghe một bài hát hay hoặc có một cuộc trò chuyện vui.</p>
-            <p data-en="I want this site to hold on to those little things. They’re easy to overlook, even though they make up so much of my day.">Mình muốn dùng trang web này để giữ lại những điều nhỏ như vậy. Chúng không quá đặc biệt, nhưng lại là những thứ tạo nên cuộc sống mỗi ngày.</p>
-            <p data-en="Maybe years from now, those ordinary moments will be the ones I remember best.">Có lẽ sau này khi nhìn lại, chính những khoảnh khắc bình thường ấy mới là thứ khiến mình thấy đáng nhớ.</p>
-          </div>
-        </details>
-        <details class="post" data-category="hobby">
-          <summary>
-            <time datetime="2026-08-16" data-en="Aug 16, 2026">16.08.2026</time>
-            <span class="post-title" data-en="How did chess teach me patience?">Cờ vua dạy mình kiên nhẫn như thế nào?</span>
-            <span class="category" data-en="Hobbies">Sở thích</span>
-            <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
-          </summary>
-          <div class="article-body">
-            <p data-en="A move can look brilliant at first glance. Chess has taught me to pause and take a second look before I commit.">Một nước đi nhìn có vẻ hay chưa chắc là nước đi tốt nhất. Cờ vua khiến mình tập thói quen quan sát kỹ hơn trước khi quyết định.</p>
-            <p data-en="I enjoy working through the questions. What is my opponent threatening? Which pieces are undefended? What will the board look like in a few moves?">Mình thích cảm giác phải nghĩ xem đối thủ đang đe dọa gì, quân nào chưa được bảo vệ và điều gì sẽ xảy ra sau vài nước tiếp theo.</p>
-            <p data-en="I learn the most when I go back through my mistakes after a game, especially one I lost.">Sau mỗi ván, đặc biệt là những ván thua, xem lại sai lầm luôn là phần khiến mình học được nhiều nhất.</p>
-          </div>
-        </details>
-        <details class="post" data-category="study">
-          <summary>
-            <time datetime="2026-08-10" data-en="Aug 10, 2026">10.08.2026</time>
-            <span class="post-title" data-en="Learning slowly is still progress.">Học chậm không có nghĩa là đứng yên.</span>
-            <span class="category" data-en="Learning">Học tập</span>
-            <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg>
-          </summary>
-          <div class="article-body">
-            <p data-en="Some lessons take a few readings to sink in. That used to frustrate me, but I’ve grown to care more about understanding the idea than how quickly I get there.">Có những bài mình cần đọc lại nhiều lần mới hiểu. Trước đây mình khá sốt ruột vì điều đó, nhưng sau này mình nhận ra tốc độ không quan trọng bằng việc thật sự hiểu vấn đề.</p>
-            <p data-en="Now I break the tricky parts into smaller steps, explain them in my own words and give them another try with my notes closed.">Mình bắt đầu chia những phần khó thành các bước nhỏ hơn, tự giải thích lại bằng lời của mình và thử làm lại mà không nhìn tài liệu.</p>
-            <p data-en="Progress can be hard to spot in a single day. A few weeks later, something that once felt impossible can start to feel familiar.">Tiến bộ đôi khi không rõ trong một ngày. Nhưng nếu nhìn lại sau vài tuần, những thứ từng rất khó có thể đã trở thành điều quen thuộc.</p>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <section class="wrap section" id="gallery" aria-labelledby="galleryTitle">
-      <div class="heading">
-        <h2 id="galleryTitle">
-          <svg class="pixel" viewBox="0 0 24 22" aria-hidden="true">
-            <path fill="#87deca" d="M1 5h6V3h9v2h7v15H1z"/>
-            <path fill="#449e99" d="M1 9h22v9H1z"/><path fill="#d9fff5" d="M9 7h6v2h2v6h-2v2H9v-2H7V9h2zM3 6h2v2H3z"/>
-            <path fill="#394068" d="M10 8h4v2h2v4h-2v2h-4v-2H8v-4h2z"/><path fill="#a9a5ff" d="M10 10h3v2h-3z"/>
-          </svg>
-          <span data-en="Gallery">Góc hình ảnh</span>
-        </h2>
-      </div>
-      <div class="gallery">
-        <a class="shot" href="images/study.webp">
-          <img src="images/study.webp" width="768" height="512" alt="Màn hình và tách cà phê bên cửa sổ một đêm mưa" data-en-alt="A monitor and a cup of coffee by the window on a rainy night" loading="lazy">
-          <span data-en="Study corner">Góc học tập</span>
-          <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
-        </a>
-        <a class="shot" href="images/chess.webp">
-          <img src="images/chess.webp" width="768" height="512" alt="Quân mã và đồng hồ cờ dưới nắng" data-en-alt="A knight and a chess clock in the afternoon light" loading="lazy">
-          <span data-en="A game of chess">Một ván cờ</span>
-          <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
-        </a>
-        <a class="shot" href="images/music.webp">
-          <img src="images/music.webp" width="768" height="512" alt="Máy cassette và tai nghe trong ánh đèn tím" data-en-alt="A cassette player and headphones in purple light" loading="lazy">
-          <span data-en="On repeat">Giai điệu quen</span>
-          <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
-        </a>
-        <a class="shot" href="images/sunset.webp">
-          <img src="images/sunset.webp" width="768" height="512" alt="Mèo ngắm hoàng hôn bên sông Sài Gòn" data-en-alt="A cat watching the sun set over the Saigon River" loading="lazy">
-          <span data-en="Sunset">Hoàng hôn</span>
-          <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
-        </a>
-      </div>
-    </section>
-
-    <section class="contact" id="contact" aria-labelledby="contactTitle">
-      <div class="wrap">
-        <h2 id="contactTitle"><span data-en="Get in touch">Kết nối với mình</span><span class="accent">.</span></h2>
-        <p data-en="I’m looking for an AI engineering internship. You can explore my code and follow my latest projects on GitHub.">Mình đang tìm cơ hội thực tập về AI Engineering. Bạn có thể xem mã nguồn và theo dõi các dự án mới của mình trên GitHub.</p>
-        <div class="actions">
-          <a class="btn primary" href="https://github.com/trongcheckmateking"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> @trongcheckmateking</a>
-          <button class="btn secondary requires-js" id="copyBtn"><svg class="icon" aria-hidden="true"><use href="#link"/></svg><span data-en="Copy link">Sao chép link</span></button>
-          <button class="icon-btn" id="shareBtn" aria-label="Chia sẻ hồ sơ" data-en-label="Share profile" title="Chia sẻ hồ sơ" hidden><svg class="icon" aria-hidden="true"><use href="#share"/></svg></button>
-        </div>
-        <label id="manualCopy" hidden><span data-en="Select and copy this profile link">Chọn và sao chép liên kết bên dưới</span>
-          <input type="text" readonly aria-label="Liên kết hồ sơ" data-en-label="Profile link">
-        </label>
-      </div>
-    </section>
-  </main>
-  <footer class="wrap">
-    <span>© <span id="year">2026</span> Trọng</span>
-    <a href="#home"><span data-en="Back to top">Lên đầu trang</span> <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
-  </footer>
-
-  <dialog id="caseViewer" aria-labelledby="caseTitle">
-    <article>
-      <button class="icon-btn close" aria-label="Đóng chi tiết dự án" data-en-label="Close project details" autofocus><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
-      <div class="case-art"><img alt=""><span></span></div>
-      <div class="case-content"></div>
-    </article>
   </dialog>
-
+  <dialog id="manualCopy" aria-labelledby="copyTitle">
+    <div class="copy-panel">
+      <button class="close icon-btn" aria-label="Đóng" data-en-label="Close"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
+      <label id="copyTitle" for="copyField" data-en="Select and copy this link">Chọn và sao chép liên kết</label>
+      <input type="text" id="copyField" readonly autofocus>
+    </div>
+  </dialog>
   <dialog id="reader" aria-labelledby="articleTitle">
     <article class="reader-inner">
       <button class="icon-btn close" aria-label="Đóng bài viết" data-en-label="Close article" autofocus><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
       <p class="byline"></p>
       <h2 id="articleTitle"></h2>
-      <div class="article-body"></div>
+      <div class="article-body post-body"></div>
     </article>
   </dialog>
 
@@ -391,13 +540,13 @@
       </a>
     </div>
     <p class="sheet-intro" data-en="I build web apps for language learning, music and my aunt’s food shop. I’m learning Python and machine learning to explore how practice exercises can adapt to individual learners.">Mình làm ứng dụng web để học ngoại ngữ, nghe nhạc và giúp dì quản lý đơn hàng. Mình đang học Python và các kiến thức nền tảng về học máy để tìm hiểu cách chọn bài luyện phù hợp với từng người học.</p>
-    <h2 data-en="Selected projects">Dự án tiêu biểu</h2>
+    <h2 data-en="Things I’ve made">Dự án của mình</h2>
     <div id="printProjects"></div>
     <div class="sheet-footer">
       <a href="https://trongcheckmateking.github.io/trong_profile/">trongcheckmateking.github.io/trong_profile/</a>
       <span data-en="Code and tests are linked on GitHub.">Các liên kết mở mã nguồn và kiểm thử trên GitHub.</span>
     </div>
   </section>
-  <div id="toast" role="status"></div>
+  <div class="toast" id="toast" role="status"></div>
 </body>
 </html>

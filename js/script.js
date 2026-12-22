@@ -3,6 +3,7 @@
 const find = (selector) => document.querySelector(selector);
 const all = (selector) => [...document.querySelectorAll(selector)];
 const root = document.documentElement;
+root.classList.add("js");
 
 // The URL, copied links and the PDF use the same language.
 const language = find("#language");
@@ -25,16 +26,41 @@ function setLanguage(lang) {
     if (node.hasAttribute("title")) node.title = label;
   });
   alternatives.forEach(([node, vi]) => { node.alt = translate(vi, node.dataset.enAlt); });
-  document.title = translate(titleVI, "Trọng • Projects and study notes");
-  description.content = translate(descriptionVI, "Trọng’s portfolio. Explore language learning, browser audio and ordering projects, plus notes on chess, music and learning to code.");
+  document.title = translate(titleVI, "Trọng’s Personal Space");
+  description.content = translate(descriptionVI, "Trọng’s personal page. A student who loves technology, chess and music.");
   language.textContent = translate("EN", "VI");
   language.lang = translate("en", "vi");
   language.title = translate("Switch to English", "Chuyển sang tiếng Việt");
   language.setAttribute("aria-label", language.title);
   find("#profilePdf").href = "profiles/Trong-" + root.lang.toUpperCase() + ".pdf";
   find("#toast").textContent = "";
-  find("#manualCopy").hidden = true;
+  find("#profileQR img").src = "images/qr-" + root.lang + ".svg";
+  syncQR();
 }
+// Keep the original profile card on the front. Its back shares the page by QR.
+const qrButton = find("#showQR");
+const qrPanel = find("#profileQR");
+function syncQR() {
+  const open = !qrPanel.hidden;
+  find(".profile-stage").classList.toggle("show-qr", open);
+  qrButton.setAttribute("aria-expanded", String(open));
+  qrButton.title = open ? translate("Trở về thẻ cá nhân", "Back to my card") : translate("Hiện mã QR", "Show QR code");
+  qrButton.setAttribute("aria-label", qrButton.title);
+}
+qrButton.addEventListener("click", () => {
+  qrPanel.hidden = !qrPanel.hidden;
+  syncQR();
+});
+function closeQR() {
+  qrPanel.hidden = true;
+  syncQR();
+  qrButton.focus();
+}
+find("#hideQR").addEventListener("click", closeQR);
+find(".profile-card").addEventListener("keydown", event => {
+  if (event.key === "Escape" && !qrPanel.hidden) closeQR();
+});
+
 setLanguage(new URLSearchParams(location.search).get("lang"));
 
 find("#year").textContent = new Date().getFullYear();
@@ -68,8 +94,8 @@ themeBtn.addEventListener("click", () => {
 // Navigation
 const menu = find("#nav");
 const menuBtn = find("#menuBtn");
-const header = find(".site-header");
-const navLinks = all("#nav a, .contact-btn");
+const header = find("#topbar");
+const navLinks = all("#nav a");
 const sections = navLinks.map(link => find(link.hash));
 
 function setOpen(open) {
@@ -93,11 +119,12 @@ document.addEventListener("keydown", event => {
     menuBtn.focus();
   }
 });
-matchMedia("(max-width: 900px)").addEventListener("change", () => setOpen(false));
+matchMedia("(max-width: 980px)").addEventListener("change", () => setOpen(false));
 
 function markSection() {
   const cutoff = header.offsetHeight + Math.min(innerHeight * 0.28, 240);
-  let current = 0;
+  header.classList.toggle("scrolled", scrollY > 12);
+  let current = -1;
   sections.forEach((section, i) => {
     if (section.getBoundingClientRect().top <= cutoff) current = i;
   });
@@ -127,8 +154,8 @@ const player = find("#player");
 const track = find("#lofi");
 function syncPlayer() {
   player.setAttribute("aria-pressed", String(!track.paused));
-  const action = track.paused ? translate("Phát nhạc", "Play") : translate("Tạm dừng nhạc", "Pause");
-  player.setAttribute("aria-label", action + " Đêm Sài Gòn");
+  const action = track.paused ? translate("Nghe", "Play") : translate("Tạm dừng", "Pause");
+  player.querySelector("span").textContent = action + " Đêm Sài Gòn";
 }
 syncPlayer();
 track.addEventListener("play", syncPlayer);
@@ -151,27 +178,50 @@ const manualCopy = find("#manualCopy");
 async function copyProfile() {
   try {
     await navigator.clipboard.writeText(profileUrl());
-    manualCopy.hidden = true;
     notify(translate("Đã sao chép liên kết hồ sơ", "Profile link copied"));
   } catch {
     const input = manualCopy.querySelector("input");
-    manualCopy.hidden = false;
+    if (typeof manualCopy.showModal !== "function") {
+      window.prompt(translate("Sao chép link", "Copy link"), profileUrl());
+      return;
+    }
+    manualCopy.showModal();
     input.value = profileUrl();
     input.focus();
     input.select();
   }
 }
 find("#copyBtn").addEventListener("click", copyProfile);
-if (navigator.share) {
-  const shareBtn = find("#shareBtn");
-  shareBtn.hidden = false;
-  shareBtn.addEventListener("click", async () => {
-    try {
-      await navigator.share({ title: document.title, url: profileUrl() });
-    } catch (error) {
-      if (error.name !== "AbortError") await copyProfile();
+find("#shareBtn").addEventListener("click", async () => {
+  if (!navigator.share) return copyProfile();
+  try {
+    await navigator.share({ title: document.title, url: profileUrl() });
+  } catch (error) {
+    if (error.name !== "AbortError") await copyProfile();
+  }
+});
+
+// Honor bookmarks from existing links to project notes.
+function openProjects() {
+  if (location.hash === "#projects") find("#projects").open = true;
+}
+openProjects();
+window.addEventListener("hashchange", openProjects);
+
+// Reveal below-the-fold content only. Reading stays possible without JS.
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.replace("waiting", "visible");
+      observer.unobserve(entry.target);
     }
-  });
+  }, { rootMargin: "0px 0px 48px" });
+  const below = all(".reveal").filter(el => el.getBoundingClientRect().top >= innerHeight);
+  for (const el of below) {
+    el.classList.add("waiting");
+    observer.observe(el);
+  }
 }
 
 // Reading, filtering and photo navigation
@@ -180,8 +230,9 @@ const posts = all(".post");
 const count = find("#count");
 function announceCount() {
   const total = posts.filter(post => !post.hidden).length;
-  count.textContent = total + translate(" bài viết", total === 1 ? " post" : " posts");
+  count.textContent = String(total).padStart(2, "0") + translate(" bài viết", total === 1 ? " post" : " posts");
 }
+announceCount();
 filters.forEach(button => {
   button.addEventListener("click", () => {
     filters.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
@@ -194,7 +245,7 @@ filters.forEach(button => {
   });
 });
 
-const caseViewer = find("#caseViewer");
+const puzzle = find("#puzzle");
 const reader = find("#reader");
 const viewer = find("#viewer");
 const shots = all(".shot");
@@ -205,32 +256,19 @@ function showPhoto(index) {
   const image = find("#fullImage");
   image.src = source.href;
   image.alt = source.querySelector("img").alt;
-  find("#caption").textContent = source.querySelector("span").textContent + " · " + (photo + 1) + "/" + shots.length;
+  find("#caption").textContent = source.querySelector(".shot-title").textContent + " · " + (photo + 1) + "/" + shots.length;
 }
 
 // Leave details and direct image links intact on older browsers.
 if (typeof reader.showModal === "function") {
-  for (const dialog of [reader, viewer, caseViewer]) {
+  for (const dialog of [reader, viewer, puzzle, manualCopy]) {
     dialog.querySelector(".close").addEventListener("click", () => dialog.close());
     dialog.addEventListener("click", event => {
       if (event.target === dialog) dialog.close();
     });
   }
-  all(".case").forEach(details => {
-    details.querySelector("summary").addEventListener("click", event => {
-      event.preventDefault();
-      const card = details.closest("article");
-      const illustration = card.querySelector(".cover img");
-      const body = details.querySelector(".case-body").cloneNode(true);
-      body.querySelector("h3").id = "caseTitle";
-      caseViewer.querySelector(".case-art img").src = illustration.src;
-      caseViewer.querySelector(".case-art span").textContent = card.querySelector("h3").textContent.trim();
-      caseViewer.querySelector(".case-content").replaceChildren(body);
-      caseViewer.showModal();
-      caseViewer.scrollTop = 0;
-    });
-  });
-  all(".case summary, .post summary").forEach(summary => summary.setAttribute("aria-haspopup", "dialog"));
+  find("#openPuzzle").addEventListener("click", () => puzzle.showModal());
+  all(".post summary").forEach(summary => summary.setAttribute("aria-haspopup", "dialog"));
   posts.forEach(post => {
     post.querySelector("summary").addEventListener("click", event => {
       event.preventDefault();
@@ -266,6 +304,8 @@ if (typeof reader.showModal === "function") {
     if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) showPhoto(photo + (dx < 0 ? 1 : -1));
     start = null;
   }, { passive: true });
+} else {
+  find("#openPuzzle").hidden = true;
 }
 
 // A 5×5 knight puzzle. Squares are numbered by row from a5 to e1.
@@ -360,7 +400,7 @@ function refreshLanguage(lang) {
   setOpen(false);
   refreshPuzzle();
   document.dispatchEvent(new Event("profilelanguage"));
-  if (count.textContent) announceCount();
+  announceCount();
   queueMark();
 }
 language.addEventListener("click", () => {
