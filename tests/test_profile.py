@@ -184,6 +184,67 @@ class ProfileTests(unittest.TestCase):
         self.assertTrue(p.url.endswith("#blog"))
         self.assertGreaterEqual(p.locator("#blog h2").bounding_box()["y"], 65)
 
+    def test_scene_navigation_and_history(self):
+        p = self.open_page(390, 844, motion=True, touch=True)
+        p.tap("#themeBtn")
+        p.wait_for_selector('html[data-theme="dark"]:not([data-scene])')
+        for name in ("hobbies", "about"):
+            p.tap("#menuBtn")
+            p.tap(f'#nav a[href="#{name}"]')
+            p.wait_for_url(self.url + "#" + name)
+            p.wait_for_selector('html:not([data-scene])')
+            p.wait_for_selector(f'#nav a[href="#{name}"][aria-current]', state="attached")
+            self.assertFalse(p.is_visible("#nav"))
+            p.wait_for_function("name => Math.abs(document.getElementById(name).getBoundingClientRect().top - 68) < 3", arg=name)
+        p.go_back()
+        p.wait_for_url(self.url + "#hobbies")
+        p.wait_for_function("Math.abs(document.querySelector('#hobbies').getBoundingClientRect().top - 68) < 3")
+        self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), 390)
+
+    def test_motion_without_view_transitions(self):
+        p = self.open_page(1024, 768, motion=True, init="document.startViewTransition = undefined")
+        p.click("#themeBtn")
+        self.assertEqual(p.get_attribute("html", "data-theme"), "dark")
+        p.click('.quick-tags a[href="#coding"]')
+        p.wait_for_function("Math.abs(document.querySelector('#coding').getBoundingClientRect().top - 78) < 3")
+        p.click("#projects > summary")
+        p.locator(".case summary").last.click()
+        p.locator(".case[open] .source-links a").first.wait_for(state="visible")
+        self.assertEqual(p.locator(".case[open] .source-links a:visible").count(), 2)
+        self.assertIsNone(p.get_attribute("html", "data-scene"))
+
+    def test_swipe_gallery(self):
+        p = self.open_page(390, 844, motion=True, touch=True)
+        shot = p.locator(".shot").first
+        shot.tap()
+        p.wait_for_selector("#viewer[open]")
+        frame = p.locator(".photo-frame")
+
+        def swipe(dx):
+            frame.evaluate("""(node, dx) => {
+              for (const type of ["touchstart", "touchmove", "touchend"]) {
+                const touch = new Touch({identifier: 0, target: node,
+                  clientX: 190 + (type === "touchstart" ? 0 : dx), clientY: 240});
+                node.dispatchEvent(new TouchEvent(type, {
+                  changedTouches: [touch], touches: type === "touchend" ? [] : [touch], bubbles: true
+                }));
+              }
+            }""", dx)
+            p.wait_for_function("document.querySelector('.photo-track').getAnimations().length === 0")
+
+        swipe(-15)
+        self.assertIn("1/4", p.inner_text("#caption"))
+        swipe(-130)
+        self.assertIn("2/4", p.inner_text("#caption"))
+        swipe(140)
+        self.assertIn("1/4", p.inner_text("#caption"))
+        p.keyboard.press("ArrowLeft")
+        self.assertIn("4/4", p.inner_text("#caption"))
+        p.keyboard.press("Escape")
+        p.wait_for_selector("#viewer", state="hidden")
+        self.assertTrue(shot.evaluate("el => document.activeElement === el"))
+        self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), 390)
+
     def test_read_and_filter(self):
         p = self.open_page(360, 640)
         for category in ("study", "life", "hobby"):

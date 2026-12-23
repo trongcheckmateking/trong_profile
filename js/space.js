@@ -294,7 +294,7 @@
   }
 
   function syncLoop() {
-    const active = moving && inView && !document.hidden;
+    const active = moving && inView && !document.hidden && !html.dataset.scene && !document.querySelector("dialog[open]");
     html.classList.toggle("sky-paused", !active);
     if (!active) {
       cancelAnimationFrame(frameId);
@@ -410,6 +410,10 @@
   drawNebula();
   measure();
   new MutationObserver(paintSky).observe(html, { attributes:true, attributeFilter:["data-theme"] });
+  const visibility = new MutationObserver(syncLoop);
+  visibility.observe(html, { attributes:true, attributeFilter:["data-scene"] });
+  document.querySelectorAll("dialog").forEach(dialog =>
+    visibility.observe(dialog, { attributes:true, attributeFilter:["open"] }));
   new MutationObserver(() => {
     if (stage.classList.contains("show-qr")) {
       if (tap?.effect?.target === card) tap.cancel();

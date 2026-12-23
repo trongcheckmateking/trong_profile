@@ -7,11 +7,12 @@ Mình là Trọng. Mình thích công nghệ, chơi cờ vua và nghe nhạc. Đ
 ## Dạo một vòng
 
 - Chạm vào hành tinh cạnh tên mình để xem nó nảy lên giữa những đốm sao. Bấm hình mặt trăng để xem bầu trời đêm. Nút bên cạnh cho phép tạm dừng hoặc bật lại chuyển động.
+- Chọn một mục ở xa trên thanh điều hướng để chuyển cảnh theo chiều lên hoặc xuống. Khi cuộn bằng tay, vệt sáng ở mục **Sở thích** sẽ di chuyển theo bạn.
 - Thử rê chuột qua thẻ hoặc chạm nhẹ vào ảnh đại diện. Khi hiện mã QR, thẻ sẽ đứng thẳng để dễ quét.
 - Bấm biểu tượng QR cạnh **#TRONG** trên thẻ cá nhân để chia sẻ trang. Chọn **EN** hoặc **VI** để đổi ngôn ngữ.
 - Mở [Sở thích](https://trongcheckmateking.github.io/trong_profile/#hobbies) để thử đưa quân mã tới ngôi sao hoặc nghe đoạn nhạc *Đêm Sài Gòn*.
 - Trong [Công nghệ](https://trongcheckmateking.github.io/trong_profile/#coding), bấm **Dự án mình làm** để đọc về [MEW Languages](https://github.com/trongcheckmateking/MewLanguages), [AURA Music](https://github.com/trongcheckmateking/Aura-music) và [Bếp nhà Dì](https://github.com/trongcheckmateking/Website_Food). Bấm câu hỏi dưới mỗi dự án để xem cách xử lý và bài kiểm thử.
-- Trong [Hình ảnh](https://trongcheckmateking.github.io/trong_profile/#gallery), bấm vào một bức tranh để phóng to. Vuốt hoặc dùng phím mũi tên để xem tiếp. Nhấn Esc để đóng.
+- Trong [Hình ảnh](https://trongcheckmateking.github.io/trong_profile/#gallery), bấm vào một bức tranh để phóng to. Kéo ngang rồi thả để chuyển ảnh hoặc dùng phím mũi tên. Nếu kéo nhẹ, ảnh sẽ trượt về chỗ cũ. Nhấn Esc để đóng.
 
 ## Chạy trên máy
 
@@ -24,6 +25,8 @@ python3 -m http.server 8000 --bind 127.0.0.1
 Trang dùng HTML, CSS và JavaScript thuần. Tám hình SVG của trang gốc nằm trong `images/`. Giao diện mặc định sáng, dùng Times New Roman hoặc phông serif của máy. Trình duyệt lưu lựa chọn sáng hoặc tối bằng khóa `trong-theme`.
 
 Phần kính và chuyển động nằm trong `css/space.css`. Tệp `js/space.js` vẽ hành tinh và tinh vân một lần khi tải trang. Bầu trời cập nhật tối đa 30 lần mỗi giây và tạm dừng khi cuộn qua phần đầu trang hoặc chuyển tab. Trang ghi nhớ lựa chọn tắt hiệu ứng bằng khóa `trong-motion`. Nếu máy bật chế độ giảm chuyển động, mỗi lần mở trang sẽ bắt đầu với bầu trời tĩnh.
+
+`css/scenes.css` điều khiển chuyển cảnh, các lớp chuyển động theo chiều cuộn và cách mở hộp thoại. `js/script.js` dùng View Transitions API để đổi màu từ vị trí nút mặt trời hoặc mặt trăng và chuyển giữa các mục ở xa. Trình duyệt chưa hỗ trợ vẫn có thể đổi màu và đi theo liên kết như bình thường. `js/gallery.js` xử lý ảnh trước, ảnh hiện tại và ảnh kế tiếp trong cùng một khung.
 
 ## Chỉnh nội dung
 

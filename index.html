@@ -19,11 +19,13 @@
       if (localStorage.getItem("trong-motion") === "off") document.documentElement.dataset.motion = "off";
     } catch { /* Storage is optional. */ }
   </script>
-  <link rel="stylesheet" href="css/style.css?v=4">
-  <link rel="stylesheet" href="css/space.css?v=4" media="screen">
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/space.css?v=5" media="screen">
+  <link rel="stylesheet" href="css/scenes.css?v=5" media="screen">
   <link rel="stylesheet" href="css/print.css?v=3" id="printStyles" media="not all">
-  <script src="js/script.js?v=4" defer></script>
-  <script src="js/space.js?v=4" defer></script>
+  <script src="js/script.js?v=5" defer></script>
+  <script src="js/gallery.js?v=5" defer></script>
+  <script src="js/space.js?v=5" defer></script>
   <script src="js/print.js?v=3" defer></script>
 </head>
 <body>
@@ -238,6 +240,8 @@
     </section>
 
     <section class="section section-dark" id="hobbies">
+      <div class="horizon" aria-hidden="true"></div>
+      <div class="horizon setting" aria-hidden="true"></div>
       <div class="container">
         <div class="section-head light reveal">
           <div>
@@ -537,7 +541,13 @@
   <dialog id="viewer" aria-labelledby="caption">
     <figure>
       <button class="icon-btn close" aria-label="Đóng ảnh" data-en-label="Close photo" autofocus><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
-      <img id="fullImage" alt="">
+      <div class="photo-frame">
+        <div class="photo-track">
+          <img alt="" aria-hidden="true">
+          <img id="fullImage" alt="">
+          <img alt="" aria-hidden="true">
+        </div>
+      </div>
       <figcaption>
         <span id="caption" aria-live="polite"></span>
         <button class="icon-btn" id="previous" aria-label="Ảnh trước" data-en-label="Previous photo"><svg class="icon left" aria-hidden="true"><use href="#arrow"/></svg></button>

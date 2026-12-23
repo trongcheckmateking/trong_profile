@@ -1,0 +1,235 @@
+/* Scene changes enhance normal scrolling, links and native dialogs. */
+:root {
+  --glide: cubic-bezier(.2,.76,.26,1);
+  --travel: cubic-bezier(.46,.03,.17,1);
+}
+
+/* Expand daylight / night from the sun or moon button. The new snapshot must
+   contain the final palette, including the background of the page. */
+:root[data-scene] { scroll-behavior: auto }
+:root[data-scene] :is(body, .topbar, .icon-btn),
+:root[data-scene="eclipse"] :is(#nav a, #language, .btn, .menu-btn, .menu-btn span, .quick-tags a, .filter) { transition: none }
+/* Skip redundant blur over the flat parts of the sky while compositing two scenes. */
+:root[data-scene] :is(.status-pill, .quick-tags a, .hero .btn-ghost, .nav-actions button) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:root[data-scene]::view-transition { pointer-events: none }
+:root[data-scene]::view-transition-image-pair(root) { isolation: isolate }
+:root[data-scene]::view-transition-old(root),
+:root[data-scene]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: none;
+}
+:root[data-scene="eclipse"]::view-transition-new(root) {
+  animation: eclipse 610ms var(--travel) both;
+}
+@keyframes eclipse {
+  from { clip-path: circle(0 at var(--sun)) }
+  to { clip-path: circle(var(--reach) at var(--sun)) }
+}
+
+/* Keep the header in place. A soft leading edge sweeps up or down according
+   to the relative position of the destination. */
+:root[data-scene="forward"], :root[data-scene="back"] {
+  --entry-y: 11%;
+  --exit-y: -4%;
+  --wipe: 100%;
+  --start-edge: 0%;
+  --end-edge: 100%;
+}
+:root[data-scene="back"] {
+  --entry-y: -11%;
+  --exit-y: 4%;
+  --wipe: 0%;
+  --start-edge: 100%;
+  --end-edge: 0%;
+}
+:root:is([data-scene="forward"], [data-scene="back"]) .topbar {
+  view-transition-name: masthead;
+}
+:root::view-transition-group(masthead) { z-index: 1 }
+:root:is([data-scene="forward"], [data-scene="back"])::view-transition-old(root) {
+  animation: pass-by 540ms var(--travel) both;
+}
+:root:is([data-scene="forward"], [data-scene="back"])::view-transition-new(root) {
+  mask-image: radial-gradient(ellipse 142% 52% at 50% var(--wipe), black 96%, transparent 100%);
+  mask-size: 100% 245%;
+  mask-repeat: no-repeat;
+  animation: arrive 540ms var(--travel) both;
+}
+@keyframes pass-by {
+  to { transform: translateY(var(--exit-y)) scale(1.09); opacity: .55 }
+}
+@keyframes arrive {
+  from { transform: translateY(var(--entry-y)); mask-position: 0 var(--start-edge); opacity: 0 }
+  22% { opacity: 1 }
+  to { transform: translateY(0); mask-position: 0 var(--end-edge); opacity: 1 }
+}
+
+/* The slim blue line follows the reader, even on touch screens. */
+#nav a { position: relative }
+#nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -5px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 360ms var(--glide);
+}
+#nav a[aria-current]::after { transform: scaleX(1) }
+@media (max-width: 980px) {
+  #nav a::after { inset: 23% auto 23% 1px; height: auto; width: 2px }
+}
+
+/* Two thin atmospheric rims ease the change in contrast around Interests.
+   The crest remains in the section padding, safely clear of its text. */
+.horizon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(48px, 7vw, 108px);
+  overflow: clip;
+  mask-image: linear-gradient(black 58%, transparent);
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 100% at 50% 100%,
+    transparent 55%, #1354bb42 83%, #216cea94 94%, #84b8ff 98%, #cbecff 99%, var(--bg) 100%);
+}
+.horizon.setting { top: auto; bottom: 0; transform: rotate(180deg) }
+.horizon::before, .horizon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.horizon::before {
+  background: radial-gradient(ellipse 60% 100% at 50% 100%, transparent 92%, #c3dcff94 93%, transparent 94%);
+}
+.horizon::after {
+  background:
+    radial-gradient(ellipse 4px 18px, #fff, #cbebff96 27%, transparent 83%),
+    radial-gradient(ellipse 68px 2px, #fff, transparent),
+    radial-gradient(ellipse 115px 24px, #caedffcc, #5798ff5e 38%, transparent);
+  transform: translate(18%, -39%);
+}
+@supports (animation-timeline: view()) {
+  .horizon { view-timeline-name: --rim-path }
+  [data-motion="on"] .horizon::after {
+    animation: sunrise linear both;
+    animation-timeline: --rim-path;
+    animation-range: entry 0% exit 100%;
+  }
+  @keyframes sunrise {
+    0%   { transform: translate(40%, -19%) }
+    25%  { transform: translate(20%, -39%) }
+    50%  { transform: translate(0%, -45%) }
+    75%  { transform: translate(-20%, -39%) }
+    100% { transform: translate(-40%, -19%) }
+  }
+  [data-motion="on"] .hero {
+    view-timeline-name: --hero;
+  }
+  [data-motion="on"] #nebula {
+    animation: recede linear both;
+    animation-timeline: --hero;
+    animation-range: exit 0% exit 100%;
+  }
+  @keyframes recede { to { transform: translateY(12%) scale(1.14) } }
+  [data-motion="on"] .hobby-thumb { view-timeline-name: --thumb }
+  [data-motion="on"] .hobby-thumb img {
+    animation: depth linear both;
+    animation-timeline: --thumb;
+  }
+  @keyframes depth {
+    from { transform: translateY(-4%) scale(1.1) }
+    to { transform: translateY(4%) scale(1.1) }
+  }
+}
+@supports (animation-timeline: scroll()) {
+  [data-motion="on"] .topbar::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: linear-gradient(to right, var(--accent), #73baff);
+    transform-origin: left;
+    animation: progress linear both;
+    animation-timeline: scroll(root block);
+  }
+  @keyframes progress { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+}
+
+/* Smoothly grow project notes without measuring their translated text. */
+#projects > summary .icon { transition: transform .33s var(--glide) }
+@supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+  [data-motion="on"] :is(#projects, .case)::details-content {
+    interpolate-size: allow-keywords;
+    block-size: 0;
+    overflow: clip;
+    transition: block-size 400ms var(--glide), content-visibility 400ms allow-discrete;
+  }
+  [data-motion="on"] :is(#projects, .case)[open]::details-content { block-size: auto }
+  [data-motion="on"] :is(.projects, .case-body) { animation: none }
+}
+
+/* Native close() returns focus immediately. Supporting browsers keep the top
+   layer around just long enough to play the reverse transition. */
+html.has-scrollbar:has(dialog[open]) { scrollbar-gutter: stable }
+[data-motion="on"] dialog {
+  --zoom: .9;
+  --exit: translate(var(--from-x, 0px), var(--from-y, 20px)) scale(var(--zoom));
+  opacity: 0;
+  transform: var(--exit);
+  transition: opacity 180ms, transform 240ms var(--glide), overlay 240ms allow-discrete,
+              display 240ms allow-discrete;
+}
+[data-motion="on"] #viewer { --zoom: .55 }
+[data-motion="on"] dialog[open] {
+  opacity: 1;
+  transform: none;
+  transition-duration: 240ms, 415ms, 415ms, 415ms;
+}
+[data-motion="on"] dialog::backdrop {
+  opacity: 0;
+  transition: opacity 240ms, display 240ms allow-discrete, overlay 240ms allow-discrete;
+}
+[data-motion="on"] dialog[open]::backdrop { opacity: 1 }
+[data-motion="on"] dialog:not([open]), [data-motion="on"] dialog:not([open])::backdrop { pointer-events: none }
+@starting-style {
+  [data-motion="on"] dialog[open] { opacity: 0; transform: var(--exit) }
+  [data-motion="on"] dialog[open]::backdrop { opacity: 0 }
+}
+
+/* A stable frame keeps the arrows and the caption in the same place as
+   landscape and square illustrations slide past each other. */
+.photo-frame {
+  width: 100%;
+  height: min(80vw, 70vh, 690px);
+  height: min(80vw, 88dvh - 82px, 690px);
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  background: var(--surface-2);
+}
+.photo-track { position: relative; width: 100%; height: 100% }
+.photo-track img {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  height: 100%;
+  user-select: none;
+  pointer-events: none;
+}
+.photo-track img:first-child { transform: translateX(-100%) }
+.photo-track img:last-child { transform: translateX(100%) }
+#viewer .close { box-shadow: 0 2px 12px #0002 }
+
+@media (forced-colors: active) {
+  .horizon, .topbar::after { display: none }
+}

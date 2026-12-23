@@ -73,6 +73,51 @@ function notify(message) {
   toastTimeout = setTimeout(() => { toast.textContent = ""; }, 2600);
 }
 
+// Optional effects never own the content or the URL. Fall back to the same
+// updates synchronously if the browser or the visitor disables motion.
+const motionOn = () => root.dataset.motion === "on";
+const effects = new Set();
+function animateUI(node, frames, duration, delay = 0) {
+  if (!motionOn() || !node.animate) return;
+  const animation = node.animate(frames, {
+    duration, delay, fill: "backwards", easing: "cubic-bezier(.2,.78,.24,1)"
+  });
+  effects.add(animation);
+  const remove = () => effects.delete(animation);
+  animation.finished.then(remove, remove);
+  return animation;
+}
+
+let scene;
+function changeScene(kind, update) {
+  if (!motionOn() || !document.startViewTransition) return update();
+  scene?.skipTransition();
+  root.dataset.scene = kind;
+  let current;
+  try {
+    current = document.startViewTransition(update);
+  } catch {
+    delete root.dataset.scene;
+    return update();
+  }
+  scene = current;
+  current.ready.catch(() => {}); // A second gesture can skip the snapshot.
+  const finish = () => {
+    if (scene !== current) return;
+    delete root.dataset.scene;
+    scene = null;
+  };
+  current.finished.then(finish, finish);
+}
+new MutationObserver(() => {
+  if (motionOn()) return;
+  scene?.skipTransition();
+  for (const effect of effects) effect.cancel();
+}).observe(root, { attributes: true, attributeFilter: ["data-motion"] });
+for (const event of ["wheel", "touchmove"]) {
+  window.addEventListener(event, () => scene?.skipTransition(), { passive: true });
+}
+
 // Reuse the preference from the previous version, even on a file:// preview.
 const themeBtn = find("#themeBtn");
 function syncTheme() {
@@ -84,11 +129,18 @@ function syncTheme() {
 }
 syncTheme();
 themeBtn.addEventListener("click", () => {
-  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-  syncTheme();
-  try {
-    localStorage.setItem("trong-theme", root.dataset.theme);
-  } catch { /* Persistence is optional in private browsing. */ }
+  const box = themeBtn.getBoundingClientRect();
+  const x = box.left + box.width / 2, y = box.top + box.height / 2;
+  const radius = Math.hypot(Math.max(x, innerWidth-x), Math.max(y, innerHeight-y));
+  root.style.setProperty("--sun", x + "px " + y + "px");
+  root.style.setProperty("--reach", Math.ceil(radius) + "px");
+  changeScene("eclipse", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    syncTheme();
+    try {
+      localStorage.setItem("trong-theme", root.dataset.theme);
+    } catch { /* Persistence is optional in private browsing. */ }
+  });
 });
 
 // Navigation
@@ -133,8 +185,10 @@ function markSection() {
     current = location.hash === "#gallery" ? sections.indexOf(find("#gallery")) : sections.length - 1;
   }
   navLinks.forEach((link, i) => {
-    if (current === i) link.setAttribute("aria-current", "location");
-    else link.removeAttribute("aria-current");
+    if (link.hasAttribute("aria-current") !== (current === i)) {
+      if (current === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
   });
 }
 let scheduled = false;
@@ -148,6 +202,59 @@ window.addEventListener("resize", queueMark);
 window.addEventListener("hashchange", queueMark);
 window.addEventListener("load", markSection);
 markSection();
+
+// Leave short hops and normal scrolling to the browser. Long jumps keep the
+// native fragment history, but skip flying past all the intervening sections.
+document.addEventListener("click", event => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+      event.altKey || event.shiftKey || !motionOn() || !document.startViewTransition) return;
+  const link = event.target.closest('a[href^="#"]:not(.skip)');
+  if (!link) return;
+  const target = document.getElementById(link.hash.slice(1));
+  if (!target) return;
+  const distance = target.getBoundingClientRect().top - header.offsetHeight;
+  if (Math.abs(distance) < innerHeight * .72) return;
+  event.preventDefault();
+  changeScene(distance > 0 ? "forward" : "back", () => {
+    if (location.hash !== link.hash) location.hash = link.hash;
+    target.scrollIntoView({ block: "start", behavior: "instant" });
+    markSection();
+  });
+});
+
+// Introduce the name and portrait once, without covering the page on load.
+if (motionOn() && !location.hash) {
+  all(".hero-copy > *").forEach((node, i) => {
+    animateUI(node, [{ opacity: .18, translate: "0 16px" }, { opacity: 1, translate: "0 0" }], 550, i * 42);
+  });
+  animateUI(find(".portrait"), [
+    { opacity: .45, transform: "scale(.89) rotate(-7deg)" },
+    { opacity: 1, transform: "scale(1) rotate(0)" }
+  ], 720);
+}
+
+// Reveal rows in either direction without keeping offscreen text hidden.
+if ("IntersectionObserver" in window) {
+  const lastEntry = new WeakMap();
+  const observer = new IntersectionObserver(entries => {
+    let delay = 0;
+    for (const entry of entries) {
+      const el = entry.target;
+      if (!entry.isIntersecting || scene || !motionOn() || el.matches(":focus-within")) continue;
+      const { top, bottom } = entry.boundingClientRect;
+      const direction = top >= innerHeight * .75 ? 1 : bottom <= innerHeight * .25 ? -1 : 0;
+      if (!direction || entry.time - (lastEntry.get(el) ?? -Infinity) < 850) continue;
+      lastEntry.set(el, entry.time);
+      const lift = direction * (el.matches(".section-head, .contact-card") ? 34 : 22);
+      animateUI(el, [
+        { opacity: .08, translate: "0 " + lift + "px" },
+        { opacity: 1, translate: "0 0" }
+      ], 580, delay);
+      delay = Math.min(105, delay + 55);
+    }
+  });
+  all(".reveal").forEach(el => observer.observe(el));
+}
 
 // The loop is loaded only on request. The real audio events drive the UI.
 const player = find("#player");
@@ -185,7 +292,7 @@ async function copyProfile() {
       window.prompt(translate("Sao chép link", "Copy link"), profileUrl());
       return;
     }
-    manualCopy.showModal();
+    openDialog(manualCopy, document.activeElement);
     input.value = profileUrl();
     input.focus();
     input.select();
@@ -208,23 +315,7 @@ function openProjects() {
 openProjects();
 window.addEventListener("hashchange", openProjects);
 
-// Reveal below-the-fold content only. Reading stays possible without JS.
-if ("IntersectionObserver" in window && root.dataset.motion === "on") {
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.replace("waiting", "visible");
-      observer.unobserve(entry.target);
-    }
-  }, { rootMargin: "0px 0px 48px" });
-  const below = all(".reveal").filter(el => el.getBoundingClientRect().top >= innerHeight);
-  for (const el of below) {
-    el.classList.add("waiting");
-    observer.observe(el);
-  }
-}
-
-// Reading, filtering and photo navigation
+// Reading and filtering
 const filters = all("[data-filter]");
 const posts = all(".post");
 const count = find("#count");
@@ -235,10 +326,20 @@ function announceCount() {
 announceCount();
 filters.forEach(button => {
   button.addEventListener("click", () => {
+    if (button.getAttribute("aria-pressed") === "true") return;
+    const positions = posts.map(post => post.hidden ? null : post.getBoundingClientRect().top);
     filters.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
     const category = button.dataset.filter;
     posts.forEach(post => {
       post.hidden = category !== "all" && post.dataset.category !== category;
+    });
+    posts.forEach((post, i) => {
+      if (post.hidden) return;
+      const dy = positions[i] === null ? 18 : positions[i] - post.getBoundingClientRect().top;
+      animateUI(post.querySelector("summary"), [
+        { opacity: positions[i] === null ? 0 : .65, translate: "0 " + dy + "px" },
+        { opacity: 1, translate: "0 0" }
+      ], 375, positions[i] === null ? i * 40 : 0);
     });
     announceCount();
     queueMark();
@@ -248,15 +349,15 @@ filters.forEach(button => {
 const puzzle = find("#puzzle");
 const reader = find("#reader");
 const viewer = find("#viewer");
-const shots = all(".shot");
-let photo = 0;
-function showPhoto(index) {
-  photo = (index + shots.length) % shots.length;
-  const source = shots[photo];
-  const image = find("#fullImage");
-  image.src = source.href;
-  image.alt = source.querySelector("img").alt;
-  find("#caption").textContent = source.querySelector(".shot-title").textContent + " · " + (photo + 1) + "/" + shots.length;
+
+function openDialog(dialog, source) {
+  // Preserve an existing scrollbar gap only on platforms that use one.
+  root.classList.toggle("has-scrollbar", innerWidth > root.clientWidth);
+  const box = source.getBoundingClientRect();
+  const factor = dialog === viewer ? .85 : .25;
+  dialog.style.setProperty("--from-x", (box.left + box.width/2 - innerWidth/2) * factor + "px");
+  dialog.style.setProperty("--from-y", (box.top + box.height/2 - innerHeight/2) * factor + "px");
+  dialog.showModal();
 }
 
 // Leave details and direct image links intact on older browsers.
@@ -267,7 +368,7 @@ if (typeof reader.showModal === "function") {
       if (event.target === dialog) dialog.close();
     });
   }
-  find("#openPuzzle").addEventListener("click", () => puzzle.showModal());
+  find("#openPuzzle").addEventListener("click", event => openDialog(puzzle, event.currentTarget));
   all(".post summary").forEach(summary => summary.setAttribute("aria-haspopup", "dialog"));
   posts.forEach(post => {
     post.querySelector("summary").addEventListener("click", event => {
@@ -275,35 +376,10 @@ if (typeof reader.showModal === "function") {
       find("#articleTitle").textContent = post.querySelector(".post-title").textContent;
       find(".byline").textContent = post.querySelector(".category").textContent + " · " + post.querySelector("time").textContent;
       reader.querySelector(".article-body").replaceWith(post.querySelector(".article-body").cloneNode(true));
-      reader.showModal();
+      openDialog(reader, post);
       reader.scrollTop = 0;
     });
   });
-  shots.forEach((shot, index) => {
-    shot.addEventListener("click", event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      showPhoto(index);
-      viewer.showModal();
-    });
-  });
-  find("#previous").addEventListener("click", () => showPhoto(photo - 1));
-  find("#next").addEventListener("click", () => showPhoto(photo + 1));
-  viewer.addEventListener("keydown", event => {
-    if (event.key === "ArrowLeft") showPhoto(photo - 1);
-    if (event.key === "ArrowRight") showPhoto(photo + 1);
-  });
-  let start;
-  viewer.addEventListener("touchstart", event => {
-    start = event.touches.length === 1 ? event.touches[0] : null;
-  }, { passive: true });
-  viewer.addEventListener("touchend", event => {
-    if (!start) return;
-    const dx = event.changedTouches[0].clientX - start.clientX;
-    const dy = event.changedTouches[0].clientY - start.clientY;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) showPhoto(photo + (dx < 0 ? 1 : -1));
-    start = null;
-  }, { passive: true });
 } else {
   find("#openPuzzle").hidden = true;
 }

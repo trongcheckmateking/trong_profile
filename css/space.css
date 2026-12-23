@@ -254,14 +254,9 @@ html[data-motion="on"]:not(.sky-paused) .profile-stage:not(.show-qr) .profile-ca
 }
 .hero h1 .accent { animation: bounce .82s .32s both }
 .hero h1:hover .accent { animation: bounce .76s infinite }
-[data-motion="on"] .reveal.visible {
-  transition: opacity .5s ease, transform .76s cubic-bezier(.18,1.44,.37,1);
-}
-.js #nav.open, dialog[open] > :first-child, .projects, .case-body {
+.js #nav.open, .projects, .case-body {
   animation: unfold .42s cubic-bezier(.2,1.35,.4,1);
 }
-dialog[open]::backdrop { animation: fog-in .24s ease }
-@keyframes fog-in { from { opacity: 0 } }
 #board button:has(svg) svg { animation: land .34s cubic-bezier(.2,1.6,.42,1) }
 @keyframes land { from { transform: translateY(-24%) scale(.78) } }
 .btn, .quick-tags a, .icon-btn, .menu-btn, .filter, .hobby-link, #language, .shot, .post-arrow {
