@@ -13,13 +13,17 @@
   <meta property="og:url" content="https://trongcheckmateking.github.io/trong_profile/">
   <link rel="icon" type="image/svg+xml" href="images/avatar.svg">
   <script>
+    document.documentElement.dataset.motion = matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on";
     try {
       if (localStorage.getItem("trong-theme") === "dark") document.documentElement.dataset.theme = "dark";
+      if (localStorage.getItem("trong-motion") === "off") document.documentElement.dataset.motion = "off";
     } catch { /* Storage is optional. */ }
   </script>
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/space.css?v=4" media="screen">
   <link rel="stylesheet" href="css/print.css?v=3" id="printStyles" media="not all">
-  <script src="js/script.js?v=3" defer></script>
+  <script src="js/script.js?v=4" defer></script>
+  <script src="js/space.js?v=4" defer></script>
   <script src="js/print.js?v=3" defer></script>
 </head>
 <body>
@@ -56,6 +60,12 @@
       <div class="nav-actions requires-js">
         <button id="language" lang="en" aria-label="Switch to English">EN</button>
         <button class="icon-btn" id="shareBtn" title="Chia sẻ trang" aria-label="Chia sẻ trang" data-en-label="Share page"><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></button>
+        <button class="icon-btn" id="motionBtn" hidden role="switch" aria-checked="false" aria-label="Hiệu ứng chuyển động" data-en-label="Motion effects">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path class="motion-pause" d="M8 5v14m8-14v14" stroke-width="2.6"/>
+            <path class="motion-play" d="M7 5v14l11-7z"/>
+          </svg>
+        </button>
         <button class="icon-btn" id="themeBtn" aria-label="Đổi giao diện">
           <svg class="icon when-light" aria-hidden="true"><use href="#moon"/></svg>
           <svg class="icon when-dark" aria-hidden="true"><use href="#sun"/></svg>
@@ -69,6 +79,11 @@
 
   <main id="main">
     <section class="hero" id="home">
+      <div class="universe" aria-hidden="true">
+        <canvas id="nebula" width="480" height="270"></canvas>
+        <canvas id="sky"></canvas>
+        <canvas id="planet" width="320" height="160"></canvas>
+      </div>
       <div class="container hero-layout">
         <div class="hero-copy reveal">
           <div class="status-pill">
@@ -115,8 +130,11 @@
             </div>
 
             <div id="profileFront">
-              <div class="avatar-shell">
-                <img src="images/avatar.svg" alt="Ảnh minh họa đại diện của Trọng" data-en-alt="Trọng’s avatar" width="500" height="500">
+              <div class="portrait">
+                <div class="avatar-shell">
+                  <img src="images/avatar.svg" alt="Ảnh minh họa đại diện của Trọng" data-en-alt="Trọng’s avatar" width="500" height="500">
+                </div>
+                <div class="orbit" aria-hidden="true"><i></i></div>
               </div>
 
               <div class="profile-info">

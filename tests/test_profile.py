@@ -32,9 +32,10 @@ class ProfileTests(unittest.TestCase):
         cls.browser = playwright.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"))
         cls.addClassCleanup(cls.browser.close)
 
-    def open_page(self, width=1280, height=800, init="", js=True):
+    def open_page(self, width=1280, height=800, init="", js=True, motion=False, touch=False):
         page = self.browser.new_page(viewport={"width": width, "height": height},
-                                     reduced_motion="reduce", java_script_enabled=js)
+                                     reduced_motion="no-preference" if motion else "reduce",
+                                     java_script_enabled=js, has_touch=touch)
         self.addCleanup(page.close)
         errors = []
         page.on("pageerror", lambda err: errors.append(str(err)))
@@ -108,6 +109,63 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(p.get_attribute("#showQR", "aria-expanded"), "true")
         p.keyboard.press("Escape")
         self.assertFalse(p.is_visible("#profileQR"))
+
+    def test_motion_switch(self):
+        p = self.open_page(320, 690, touch=True)
+        button = p.locator("#motionBtn")
+        self.assertEqual(button.get_attribute("aria-checked"), "false")
+        self.assertEqual(p.locator("#planet").evaluate("el => getComputedStyle(el).animationName"), "none")
+        button.tap()
+        self.assertEqual(button.get_attribute("aria-checked"), "true")
+        p.tap("#language")
+        self.assertEqual(button.get_attribute("aria-label"), "Motion effects")
+        self.assertEqual(button.get_attribute("title"), "Pause motion")
+        self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), 320)
+        button.press("Space")
+        p.emulate_media(reduced_motion="no-preference")
+        p.reload()
+        self.assertEqual(button.get_attribute("aria-checked"), "false")
+        self.assertEqual(p.evaluate("localStorage.getItem('trong-motion')"), "off")
+        button.tap()
+        p.emulate_media(reduced_motion="reduce")
+        p.wait_for_selector('html[data-motion="off"]')
+        p.reload()
+        self.assertEqual(button.get_attribute("aria-checked"), "false")
+
+    def test_sky_stops_and_resumes(self):
+        p = self.open_page(390, 800, motion=True)
+        p.wait_for_selector("html:not(.sky-paused)")
+        self.assertTrue(p.locator("#planet").evaluate("""el =>
+            el.getContext('2d').getImageData(el.width/2, el.height/2, 1, 1).data[3] > 0"""))
+        p.evaluate("""() => {
+          const sky = document.querySelector('#sky');
+          window.lastSky = sky.toDataURL();
+          window.skyChanged = () => sky.toDataURL() !== lastSky;
+        }""")
+        p.wait_for_function("skyChanged()")
+        p.evaluate("window.scrollTo({top: document.body.scrollHeight, behavior: 'instant'})")
+        p.wait_for_selector("html.sky-paused")
+        p.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
+        p.wait_for_selector("html:not(.sky-paused)")
+        p.click("#motionBtn")
+        p.evaluate("window.lastSky = document.querySelector('#sky').toDataURL()")
+        p.evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+        self.assertFalse(p.evaluate("skyChanged()"))
+
+    def test_card_tilt_stops_for_qr(self):
+        p = self.open_page(motion=True)
+        card = p.locator(".profile-card")
+        box = card.bounding_box()
+        p.mouse.move(box["x"] + .8*box["width"], box["y"] + .3*box["height"])
+        p.wait_for_function("""Math.abs(parseFloat(document.querySelector('.profile-card')
+            .style.getPropertyValue('--tilt-y'))) > 0.5""")
+        p.click("#showQR")
+        self.assertTrue(p.is_visible("#profileQR"))
+        p.mouse.move(box["x"] + 50, box["y"] + 130)
+        self.assertEqual(card.evaluate("el => getComputedStyle(el).transform"), "none")
+        self.assertEqual(card.evaluate("el => parseFloat(getComputedStyle(el).getPropertyValue('--tilt-y'))"), 0)
+        p.click("#hideQR")
+        self.assertTrue(p.is_visible(".avatar-shell"))
 
     def test_menu_and_theme(self):
         p = self.open_page(390)

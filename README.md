@@ -6,6 +6,8 @@ Mình là Trọng. Mình thích công nghệ, chơi cờ vua và nghe nhạc. Đ
 
 ## Dạo một vòng
 
+- Chạm vào hành tinh cạnh tên mình để xem nó nảy lên giữa những đốm sao. Bấm hình mặt trăng để xem bầu trời đêm. Nút bên cạnh cho phép tạm dừng hoặc bật lại chuyển động.
+- Thử rê chuột qua thẻ hoặc chạm nhẹ vào ảnh đại diện. Khi hiện mã QR, thẻ sẽ đứng thẳng để dễ quét.
 - Bấm biểu tượng QR cạnh **#TRONG** trên thẻ cá nhân để chia sẻ trang. Chọn **EN** hoặc **VI** để đổi ngôn ngữ.
 - Mở [Sở thích](https://trongcheckmateking.github.io/trong_profile/#hobbies) để thử đưa quân mã tới ngôi sao hoặc nghe đoạn nhạc *Đêm Sài Gòn*.
 - Trong [Công nghệ](https://trongcheckmateking.github.io/trong_profile/#coding), bấm **Dự án mình làm** để đọc về [MEW Languages](https://github.com/trongcheckmateking/MewLanguages), [AURA Music](https://github.com/trongcheckmateking/Aura-music) và [Bếp nhà Dì](https://github.com/trongcheckmateking/Website_Food). Bấm câu hỏi dưới mỗi dự án để xem cách xử lý và bài kiểm thử.
@@ -20,6 +22,8 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Trang dùng HTML, CSS và JavaScript thuần. Tám hình SVG của trang gốc nằm trong `images/`. Giao diện mặc định sáng, dùng Times New Roman hoặc phông serif của máy. Trình duyệt lưu lựa chọn sáng hoặc tối bằng khóa `trong-theme`.
+
+Phần kính và chuyển động nằm trong `css/space.css`. Tệp `js/space.js` vẽ hành tinh và tinh vân một lần khi tải trang. Bầu trời cập nhật tối đa 30 lần mỗi giây và tạm dừng khi cuộn qua phần đầu trang hoặc chuyển tab. Trang ghi nhớ lựa chọn tắt hiệu ứng bằng khóa `trong-motion`. Nếu máy bật chế độ giảm chuyển động, mỗi lần mở trang sẽ bắt đầu với bầu trời tĩnh.
 
 ## Chỉnh nội dung
 

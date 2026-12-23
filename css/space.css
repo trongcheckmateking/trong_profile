@@ -1,0 +1,303 @@
+/* Sky behind the original white page. Keep a quiet area behind the copy. */
+:root {
+  --sky: #fafcff;
+  --haze: #bfd8ff;
+  --cloud: #dfeaff;
+  --glass: rgba(255, 255, 255, .57);
+  --rim: rgba(255, 255, 255, .96);
+  --glint: rgba(255, 255, 255, .74);
+  --glass-line: rgba(34, 63, 114, .15);
+  --depth: rgba(23, 62, 131, .1);
+  --edge: rgba(72, 113, 174, .14);
+  --nav-glass: rgba(255, 255, 255, .79);
+  --note: #394358;
+}
+:root[data-theme="dark"] {
+  --sky: #030611;
+  --haze: #133785;
+  --cloud: #0b1a44;
+  --glass: rgba(13, 26, 53, .6);
+  --rim: rgba(198, 224, 255, .5);
+  --glint: rgba(174, 214, 255, .22);
+  --glass-line: rgba(174, 209, 255, .25);
+  --depth: rgba(0, 5, 24, .4);
+  --edge: rgba(125, 176, 255, .14);
+  --nav-glass: rgba(2, 6, 16, .8);
+  --note: #c5d1e6;
+}
+
+.hero { isolation: isolate; min-height: 100svh }
+.universe {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 47% 53% at 17% 51%, var(--bg) 9%, transparent 95%),
+    radial-gradient(ellipse 57% 64% at 82% 56%, var(--haze), transparent 92%),
+    radial-gradient(ellipse 40% 35% at 48% 5%, var(--cloud), transparent),
+    var(--sky);
+}
+.universe::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 16%;
+  background: linear-gradient(transparent, var(--bg));
+}
+#sky, #nebula { position: absolute; inset: 0; width: 100%; height: 100% }
+#nebula { opacity: .23; object-fit: cover }
+[data-theme="dark"] #nebula { opacity: .83 }
+#planet {
+  position: absolute;
+  top: calc(50% - 233px);
+  left: calc(50% - 18px);
+  width: clamp(150px, 14vw, 210px);
+  height: auto;
+  translate: -50% -50%;
+  transform: rotate(-24deg);
+  filter: drop-shadow(0 12px 14px #174ba52b);
+  animation: drift 10s ease-in-out infinite alternate;
+}
+[data-theme="dark"] #planet { filter: drop-shadow(0 0 22px #4b94ff52) }
+@keyframes drift {
+  0%   { translate: calc(-50% - 4px) calc(-50% + 4px); rotate: 0deg }
+  100% { translate: calc(-50% + 7px) calc(-50% - 10px); rotate: 4deg }
+}
+
+@media (max-width: 980px) {
+  #planet { top: 220px; left: 78%; width: clamp(135px, 23vw, 195px) }
+  #nebula { height: 540px; object-position: 38% 50%; mask-image: linear-gradient(#000 48%, transparent 78%) }
+  .universe {
+    background:
+      radial-gradient(ellipse 85% 36% at 12% 32%, var(--bg) 15%, transparent 90%),
+      radial-gradient(ellipse 80% 43% at 68% 73%, var(--haze), transparent 91%),
+      radial-gradient(ellipse 65% 30% at 83% 10%, var(--cloud), transparent),
+      var(--sky);
+  }
+}
+@media (max-width: 700px) {
+  .hero { min-height: auto }
+  #planet { top: 203px; left: 77%; width: clamp(104px, 34vw, 158px) }
+}
+@media (max-width: 360px) {
+  #planet { top: 213px; left: 80%; width: 31vw }
+  .nav-actions { margin-left: 6px; gap: 2px }
+  .nav-actions .icon-btn, .nav-actions .menu-btn, #language { width: 36px; min-width: 36px; height: 36px }
+}
+
+/* Translucent surfaces with a bright outer lip and a darker inner edge. */
+.topbar.scrolled, :root[data-theme="dark"] .topbar.scrolled {
+  background: var(--nav-glass);
+  -webkit-backdrop-filter: saturate(170%) blur(20px);
+  backdrop-filter: saturate(170%) blur(20px);
+  box-shadow: inset 0 -1px var(--glint), 0 2px 18px #092e6510;
+}
+.nav-actions .icon-btn, .nav-actions .menu-btn,
+.status-pill, .quick-tags a, .hero .btn-ghost, .floating-card, .js #nav.open {
+  background: linear-gradient(156deg, var(--glint), transparent 37% 70%, var(--edge)), var(--glass);
+  border: 1px solid var(--glass-line);
+  border-top-color: var(--rim);
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(170%);
+  box-shadow: inset 1px 1px 1px var(--rim), inset -1px -2px 4px var(--edge),
+              0 3px 12px var(--depth), 0 1px 1px var(--glass-line);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .floating-card, .js #nav.open { background: var(--surface) }
+}
+.js #nav.open { background-color: var(--nav-glass) }
+#motionBtn[aria-checked="true"] .motion-play,
+#motionBtn[aria-checked="false"] .motion-pause { display: none }
+#motionBtn .icon { width: 16px; height: 16px }
+#nav a, #language, .hero-note, .quick-tags a, .status-pill { color: var(--note) }
+#nav a:hover, .quick-tags a:hover, #language:hover { color: var(--accent) }
+.hero .btn-primary { box-shadow: inset 0 2px 4px #ffffff42, 0 6px 14px var(--depth) }
+.floating-card {
+  background-color: var(--nav-glass);
+  box-shadow: inset 2px 2px 2px var(--rim), inset 0 -3px 8px var(--edge),
+              0 18px 34px var(--depth), 0 3px 6px var(--glass-line);
+  pointer-events: none;
+}
+.floating-card span { color: var(--note) }
+
+/* Preserve the profile silhouette and the round, original SVG portrait. */
+.profile-stage {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --shine-x: 15%;
+  --shine-y: 0%;
+  --slide: 0px;
+}
+.profile-card {
+  background:
+    radial-gradient(ellipse 66% 52% at 91% 3%, #0c48b753, transparent),
+    radial-gradient(ellipse 45% 45% at 1% 98%, #8516252b, transparent),
+    linear-gradient(146deg, #070d1be8 12%, #020309ee 60%, #030913ef);
+  border: 1px solid #ffffff66;
+  box-shadow:
+    inset 1px 1px 1px #edfbff70, inset -2px -2px 3px #99caff2b,
+    inset 0 0 0 5px #ffffff06, inset 0 0 18px #a5cfff13,
+    0 30px 64px -14px #0f285c50, 0 8px 18px #01184728;
+}
+[data-theme="dark"] .profile-card {
+  box-shadow: inset 1px 1px 2px #dbedff87, inset -1px -1px 4px #579dff77,
+    inset 0 0 0 4px #ffffff06, 0 30px 90px #0009, 0 0 64px #387cff22;
+}
+.profile-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 62% 50% at var(--shine-x) var(--shine-y), #badcff26, transparent),
+    linear-gradient(133deg, #ffffff12, transparent 19%, #ffffff03 42%, transparent 48%);
+  box-shadow: inset 0 0 1px 1px #ffffff24;
+}
+.profile-card::before {
+  width: 264px;
+  height: 264px;
+  opacity: .93;
+  background:
+    radial-gradient(ellipse 60% 51% at 28% 60%, #0057ff40, #0057ff05),
+    linear-gradient(136deg, #1672ff30, #0057ff04 65%, #7eb7ff33);
+  box-shadow: inset 2px -2px 3px #78afff3b;
+}
+.profile-info p, .stat-label { color: #c4cddd }
+.profile-line { background: linear-gradient(90deg, transparent, #adccff58 24%, #b6d8ff4a 78%, transparent) }
+.portrait {
+  position: relative;
+  width: min(220px,100%);
+  margin: 45px auto 28px;
+}
+.portrait .avatar-shell {
+  width: 100%;
+  margin: 0;
+  border: 5px solid #ffffffef;
+  background: #050910;
+  box-shadow: 0 0 0 2px #ffffff48, 0 0 25px #5c9aff44, 0 0 73px #276dff26;
+}
+.orbit {
+  position: absolute;
+  inset: -10%;
+  border-radius: 50%;
+  border: 1px solid #9ecaff35;
+  transform: rotate(-43deg);
+  animation: revolve 22s linear infinite;
+  pointer-events: none;
+}
+.orbit i, .orbit::before {
+  position: absolute;
+  background: #c7e5ff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #60abff, 0 0 26px #2177ff;
+}
+.orbit i { width: 8px; height: 8px; top: -4px; left: calc(50% - 4px) }
+.orbit::before { content: ""; width: 4px; height: 4px; bottom: -2px; left: 50% }
+@keyframes revolve { to { transform: rotate(317deg) } }
+@media (max-width: 700px) {
+  .portrait { width: 185px; margin-top: 36px }
+}
+.profile-stage:not(.show-qr) .profile-card {
+  transform: perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) rotateZ(2deg);
+  transition: none;
+}
+html[data-motion="on"]:not(.sky-paused) .profile-stage:not(.show-qr) .profile-card {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.show-qr .profile-card::after { opacity: 0 }
+.show-qr .profile-card { transform: none; transition: none }
+.show-qr #profileQR { animation: unfold .5s cubic-bezier(.22,1.55,.44,1) }
+.floating-one, .floating-two { translate: var(--slide) 0; animation: float-note 5s ease-in-out infinite }
+.floating-two { animation-delay: -2.4s }
+@keyframes float-note {
+  0%,100% { translate: var(--slide) 0 }
+  50% { translate: var(--slide) -6px }
+}
+@media (max-width: 1149px) {
+  .floating-one { animation: none; translate: none }
+}
+@keyframes unfold { from { opacity: 0; transform: scale(.94) translateY(12px) } }
+
+/* A quieter sky lower down the page, behind the interests. */
+.section-dark { position: relative; isolation: isolate; overflow: clip }
+.section-dark::before {
+  content: "";
+  position: absolute;
+  inset: -32px;
+  pointer-events: none;
+  z-index: -1;
+  opacity: .68;
+  background:
+    radial-gradient(ellipse 39% 60% at 8% 60%, #072767a6, transparent),
+    radial-gradient(ellipse 34% 52% at 92% 12%, #15378399, transparent),
+    radial-gradient(circle at 38px 42px, #bfd9ffb0 .7px, transparent 1.6px) 0 0 / 219px 171px,
+    radial-gradient(circle at 72px 93px, #91baff8c .65px, transparent 1.3px) 0 0 / 163px 246px,
+    radial-gradient(circle at 11px 9px, #e0ecff73 .56px, transparent 1.35px) 0 0 / 112px 104px;
+  animation: distant 26s linear infinite alternate;
+}
+@keyframes distant { to { transform: translate(24px, -24px) } }
+.hobby-text p { color: #c6cedb }
+.hobby-row:hover { background: #cde3ff09 }
+.contact-card::after { animation: ripple 9s ease-in-out infinite alternate }
+@keyframes ripple { to { transform: translate(-22px,-12px) scale(1.1) } }
+.hero h1 .accent { display: inline-block; transform-origin: 50% 94% }
+@keyframes bounce {
+  0%, 100% { transform: none }
+  18% { transform: translateY(2px) scale(1.23,.72) }
+  44% { transform: translateY(-.29em) scale(.86,1.1) }
+  68% { transform: scale(1.18,.78) }
+  82% { transform: translateY(-.07em) }
+}
+.hero h1 .accent { animation: bounce .82s .32s both }
+.hero h1:hover .accent { animation: bounce .76s infinite }
+[data-motion="on"] .reveal.visible {
+  transition: opacity .5s ease, transform .76s cubic-bezier(.18,1.44,.37,1);
+}
+.js #nav.open, dialog[open] > :first-child, .projects, .case-body {
+  animation: unfold .42s cubic-bezier(.2,1.35,.4,1);
+}
+dialog[open]::backdrop { animation: fog-in .24s ease }
+@keyframes fog-in { from { opacity: 0 } }
+#board button:has(svg) svg { animation: land .34s cubic-bezier(.2,1.6,.42,1) }
+@keyframes land { from { transform: translateY(-24%) scale(.78) } }
+.btn, .quick-tags a, .icon-btn, .menu-btn, .filter, .hobby-link, #language, .shot, .post-arrow {
+  transition: scale .44s cubic-bezier(.18,1.9,.4,1), translate .45s cubic-bezier(.18,1.6,.44,1),
+              transform .38s cubic-bezier(.18,1.44,.4,1), background-color .2s, color .2s, box-shadow .2s;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.btn, .quick-tags a, .icon-btn, .filter, .hobby-link, #language):hover {
+    scale: 1.045;
+    translate: 0 -2px;
+  }
+  .quick-tags a:hover, .btn-ghost:hover, .nav-actions .icon-btn:hover {
+    box-shadow: inset 1px 1px 1px var(--rim), inset -2px -3px 5px var(--edge),
+                0 5px 16px var(--depth), 0 1px 2px var(--glass-line);
+  }
+  [data-motion="on"] :is(.quick-tags a, .hero .btn-ghost, .nav-actions .icon-btn, .nav-actions .menu-btn):hover {
+    background-image: radial-gradient(ellipse 38px 24px at var(--glow-x, 50%) 0, var(--rim), transparent),
+                      linear-gradient(156deg, var(--glint), transparent 37% 70%, var(--edge));
+  }
+  .shot:hover { scale: 1.012 }
+}
+[data-motion="on"] :is(.btn, .quick-tags a, .icon-btn, .menu-btn, .filter, .hobby-link, #language, .shot, .post-arrow):active {
+  scale: .91;
+  translate: 0 1px;
+  transition-duration: 75ms;
+  transition-timing-function: ease-out;
+}
+[data-motion="off"] :is(.btn, .quick-tags a, .icon-btn, .filter, .hobby-link, #language, .shot):hover {
+  transform: none;
+  translate: none;
+  scale: none;
+}
+[data-motion="off"] :is(.bento-card:hover, .shot:hover img, .post-row:hover .post-arrow) { transform: none }
+[data-motion="off"] :is(.hobby-row:hover, .post-row:hover) { padding-inline: 0 }
+html.sky-paused .hero *, html.sky-paused .hero *::after { animation-play-state: paused }
+@media (forced-colors: active) {
+  .universe, .orbit, .section-dark::before { display: none }
+  .profile-card, .floating-card, .quick-tags a { border: 1px solid CanvasText }
+}
